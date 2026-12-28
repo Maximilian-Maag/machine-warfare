@@ -1,4 +1,4 @@
-# XCOM 2 WotC: Machine-Only Run — Design Notes
+# Machine Warfare — Design Notes (XCOM 2 WotC, machine-only roster)
 
 Status: design conversation, no code. Rules below are the settled ones; open
 questions are marked OPEN.

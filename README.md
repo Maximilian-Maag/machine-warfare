@@ -1,6 +1,6 @@
-# XCOM 2: WotC — Machine-Only Run
+# Machine Warfare
 
-A design in progress for an XCOM 2: War of the Chosen overhaul in which the
+An XCOM 2: War of the Chosen overhaul in which the
 soldier roster is entirely machines: SPARKs, SHIVs, MECs, drones and rebuilt
 enemy hardware. No human soldiers.
 
