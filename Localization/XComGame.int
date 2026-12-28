@@ -57,3 +57,14 @@ LocLongDescription="+8 aim from the targeting module."
 [MW_SensorArrayBonus X2AbilityTemplate]
 LocFriendlyName="Sensor Array"
 LocLongDescription="+2 sight radius from the sensor array."
+
+[MW_Gremlin X2SoldierClassTemplate]
+DisplayName="Gremlin"
+ClassSummary="A flying support drone. It carries the manipulator and the protocol suite on the same airframe."
+LeftAbilityTreeTitle="Protocols"
+RightAbilityTreeTitle="Field Support"
+AbilityTreeTitles[0]="Protocols"
+AbilityTreeTitles[1]="Field Support"
+
+[MW_GremlinSoldier X2CharacterTemplate]
+strCharacterName="Gremlin"

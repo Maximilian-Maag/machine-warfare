@@ -81,6 +81,18 @@ unit with the full manipulator built in, able to do every human-interaction in
 the game. It is the only unit that can do them until the workshop can make a
 third arm.
 
+Implemented as the `MW_Gremlin` soldier class (`Config/XComClassData.ini`) and
+the `MW_GremlinSoldier` character template
+(`Src/MachineWarfare/Classes/X2Character_MachineWarfare.uc`). The template is a
+playable flying robot built on the vanilla GremlinMk1 pawn and traversal rules,
+with the three interact abilities granted directly on the character (the
+manipulator built into the frame) plus RobotImmunities. The class uses the
+Specialist's protocol layout, since the protocols live on the gremlin weapon.
+Loadout `SquaddieMWGremlin` is in `Config/XComGameData.ini`.
+
+Still to do: the random tier-1 pool that replaces recruits (drones, MECs,
+SPARKs), and fielding the Gremlin as a guaranteed starting unit.
+
 The Gremlin's ability is built into the frame, not a module: if it dies before
 the player has the third arm researched and built, the capability is gone with
 it.
