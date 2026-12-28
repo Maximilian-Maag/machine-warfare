@@ -37,16 +37,23 @@ live in [DESIGN.md](DESIGN.md).
 
 ## Building
 
-Building the mod requires the Windows XCOM 2 SDK (ModBuddy) to compile the
-UnrealScript sources into `Script/MachineWarfare.u`. That toolchain does not
-exist on Linux, so the repo itself only provides:
+Building the mod requires the Windows XCOM 2 SDK — Steam app 299990, "XCOM 2
+Development Tools", free under Library > Tools for owners of the game. The
+game itself runs under Proton here, so the SDK's commandlet has to be run
+through the same Proton prefix; the exact `XComGame.exe make -mod=MachineWarfare`
+invocation still has to be confirmed once the SDK is installed.
+
+Without the SDK the repo provides:
 
     make check     sanity-check the mod files and localisation strings
     make package   build dist/MachineWarfare.zip
-    make install   unzip into the game's Mods directory (MODS_DIR overridable)
+    make install   unzip into the game's Mods directory
 
-Compile `Src/MachineWarfare` with the SDK, drop the resulting `.u` into
-`Script/`, then package.
+On this machine the mods directory is the Proton prefix:
+`~/.steam/steam/steamapps/compatdata/268500/pfx/drive_c/users/steamuser/Documents/my games/XCOM2 War of the Chosen/XComGame/Mods`
+(that is what `ModRootDirs=../../XcomGame/Mods/` resolves to). `make install`
+already points there. Without a compiled `Script/MachineWarfare.u` the folder
+shows up but changes nothing.
 
 ## Contributing
 

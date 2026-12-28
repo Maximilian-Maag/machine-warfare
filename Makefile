@@ -2,9 +2,12 @@ MOD      := MachineWarfare
 DIST     := dist
 ZIP      := $(DIST)/$(MOD).zip
 
-# Where the game reads local (non-workshop) mods from. Override on the command
-# line if your install differs: make install MODS_DIR=/path/to/Mods
-MODS_DIR ?= $(HOME)/Games/Steam/steamapps/common/XCOM 2/XComGame/Mods
+# Where the game reads local (non-workshop) mods from. On this machine the
+# game runs under Proton, so the mods folder sits in the Proton prefix's
+# Documents directory (ModRootDirs=../../XcomGame/Mods/ in the game's
+# XComEngine.ini). Override on the command line if your install differs:
+# make install MODS_DIR=/path/to/Mods
+MODS_DIR ?= $(HOME)/.steam/steam/steamapps/compatdata/268500/pfx/drive_c/users/steamuser/Documents/my games/XCOM2 War of the Chosen/XComGame/Mods
 
 MOD_FILES := $(MOD).XComMod Config Localization Src
 
