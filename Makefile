@@ -14,11 +14,12 @@ MOD_FILES := $(MOD).XComMod Config Localization Src
 
 # --- Windows SDK, run through Proton -----------------------------------------
 # The SDK's script compiler (UnrealEd make commandlet) is a Windows binary, so
-# it runs under the same Proton install the game uses. SDK_DIR is the base
-# "XCOM 2 Development Tools" (app 299990).
-SDK_DIR   ?= $(HOME)/Games/Steam/steamapps/common/XCOM 2 SDK
+# it runs under the same Proton install the game uses. War of the Chosen mods
+# need the WotC SDK (app 602410) — that SDK's DLC_3/TLE packages are what the
+# game actually loads.
+SDK_DIR   ?= $(HOME)/Games/Steam/steamapps/common/XCOM 2 War of the Chosen SDK
 PROTON    ?= $(HOME)/Games/Steam/steamapps/common/Proton 9.0 (Beta)/proton
-PROTON_DATA ?= $(HOME)/.steam/steam/steamapps/compatdata/299990
+PROTON_DATA ?= $(HOME)/.steam/steam/steamapps/compatdata/602410
 PROTON_CLIENT ?= $(HOME)/Games/Steam
 
 .PHONY: check package install build clean
@@ -39,6 +40,8 @@ check:
 # switch does not add the package under Proton, so the package is registered
 # in the SDK's XComEngine.ini once (idempotent) before the build.
 build: check
+	@test -d "$(SDK_DIR)" || { echo "missing WotC SDK at $(SDK_DIR)"; exit 1; }
+	@test -d "$(SDK_DIR)/Development/Src" || cp -r "$(SDK_DIR)/Development/SrcOrig" "$(SDK_DIR)/Development/Src"
 	@mkdir -p "$(SDK_DIR)/Development/Src/$(MOD)/Classes" $(BUILD)
 	@cp Src/$(MOD)/Classes/*.uc "$(SDK_DIR)/Development/Src/$(MOD)/Classes/"
 	@grep -q "^EditPackages=$(MOD)$$" "$(SDK_DIR)/XComGame/Config/XComEngine.ini" || \

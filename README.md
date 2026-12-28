@@ -37,12 +37,13 @@ live in [DESIGN.md](DESIGN.md).
 
 ## Building
 
-Building needs the Windows XCOM 2 SDK — Steam app 299990, "XCOM 2 Development
-Tools", free under Library > Tools for owners of the game. War of the Chosen
-mods need the separate WotC SDK as well (app 602410, "XCOM 2 War of the Chosen
-Development Tools", 1.6 GB). The game runs under Proton here, so the SDK's
-script compiler (the UnrealEd `make` commandlet) is run through the same
-Proton install.
+Building needs the Windows SDK for War of the Chosen — Steam app 602410,
+"XCOM 2 War of the Chosen Development Tools" (1.6 GB, free under Library >
+Tools for owners of the game). That is the SDK `make build` targets; its
+DLC_3/TLE packages are what the game loads. The base-game SDK (app 299990,
+"XCOM 2 Development Tools") is not needed for this mod. The game runs under
+Proton here, so the SDK's script compiler (the UnrealEd `make` commandlet) is
+run through the same Proton install.
 
     make check     sanity-check the mod files and localisation strings
     make build     compile Src/MachineWarfare/Classes into build/MachineWarfare.u
