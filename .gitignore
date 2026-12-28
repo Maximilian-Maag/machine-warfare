@@ -1,0 +1,18 @@
+# XCOM 2 SDK build artefacts
+*.u
+*.upk
+*.umap
+*.sln
+*.suo
+/ModBuild/
+/Build/
+/Binaries/
+.xcode
+*.xcodeproj
+
+# editor / OS noise
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
