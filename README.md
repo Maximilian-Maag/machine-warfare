@@ -26,6 +26,8 @@ Status: **design phase**. There is no playable mod yet. The rules live in
 ## Repository layout
 
     DESIGN.md     the settled rules and the open questions
+    MODULES.md    what the Mecha Workshop produces and what each slot buys
+    SALVAGE.md    which enemy becomes which frame
     LICENSE       MIT
 
 ## Contributing
