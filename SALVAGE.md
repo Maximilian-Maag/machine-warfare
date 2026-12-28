@@ -61,11 +61,14 @@ its frame successfully rebuilt. A bot only disguises as what you have already
 made: analyse the ADVENT MEC, build one, and the MEC-profile bot gets the
 Trojan option. No analysis, no disguise.
 
-## Open items
+## Decided
 
-- Whether a frame's slot count differs by source (a Sectopod frame should feel
-  heavy even for a heavy).
-- Whether autopsy can be done on a live capture instead of a corpse — LW2 has
-  capture missions; a live capture could skip the salvage cost.
-- Whether rebuilt frames can be upgraded to the "elite" tier of the same
-  enemy, or only built at that tier from elite variant salvage.
+- Slot count comes from the frame class, not the source enemy. A Sectopod
+  frame is a heavy frame (0 slots) because it is a heavy frame, not because it
+  was a Sectopod. A rebuilt ADVENT MEC and a rebuilt Mechtoid are both
+  standard walkers.
+- Live capture is future work, not v1. Autopsies read corpses only; the
+  capture mission and its skip-cost are noted here for later.
+- Elite variants are upgrades, not rebuilds: a rebuilt frame can be taken to
+  the Test Range and upgraded to the elite tier of its source enemy, spending
+  elite salvage. You do not have to kill and rebuild the elite separately.

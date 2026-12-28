@@ -12,20 +12,43 @@ Numbers are a first pass, to be tuned in playtesting.
 
 ## Slot costs
 
-    module                slots   cost                    build   notes
-    Third Arm (Mk I)       1      alloys                 short   interactions
-    Third Arm (Mk II)      1*     alloys, elerium         short   *upgrade of Mk I
-    Plating                1      alloys                  short   +armour / +HP
-    Jump Jets              1      alloys, elerium         medium  vertical mobility
-    Hover Conversion       1      alloys, elerium         medium  driving -> hover
-    Sensor Array           1      alloys                  short   +vision, reads pod composition
-    Signal Jammer          1      alloys, elerium         medium  one scan delay per mission
-    Shield Projector       2      alloys, elerium         long    cover for adjacent bots
-    Targeting Module       1      alloys                  short   +aim
-    Pile Bunker            1      alloys                  medium  melee arm, shred
-    Repair Rig             1      alloys                  short   repairs adjacent machines
-    Overdrive Core         2      elerium                 long    extra action, costs power
-    Trojan Suite           1      requires analysed+rebuilt matching enemy; see DESIGN
+    module                slots   cost                        build   notes
+    Third Arm (Mk I)       1      Alloy 5, Supplies 25        short   interactions
+    Third Arm (Mk II)      1*     Alloy 5, Elerium 5          short   *upgrade of Mk I
+    Third Arm (Mk III)     1*     Alloy 5, Elerium 10         medium  *upgrade of Mk II
+    Plating                1      Alloy 4                     short   +1 armour
+    Jump Jets              1      Alloy 3, Elerium 3          medium  vertical mobility
+    Hover Conversion       1      Alloy 5, Elerium 5          medium  driving -> hover
+    Sensor Array           1      Alloy 3                     short   +vision, reads pod composition
+    Signal Jammer          1      Alloy 3, Elerium 5          medium  one scan delay per mission
+    Shield Projector       1      Alloy 6, Elerium 8          long    cover for adjacent bots
+    Targeting Module       1      Alloy 3                     short   +aim
+    Pile Bunker            1      Alloy 6                     medium  melee arm, shred
+    Repair Rig             1      Alloy 4                     short   repairs adjacent machines
+    Overdrive Core         2      Elerium 10                  long    extra action, costs power
+    Trojan Suite           1      Alloy 4, Elerium 4          long    requires analysed+rebuilt matching enemy
+
+Costs are a first pass. Weapons and frames cost less than the modules that go
+on them: a module is a bench project, a frame is salvage.
+
+## Plating
+
+Plating grants +1 armour, not hit points. Armour is the heavy frame's identity
+and the reason a light frame feels fragile; an HP pool would make Plating the
+obvious pick on every frame and flatten the slot trade-off. Two Platings is
+legal, still only +2 armour.
+
+## Removing modules
+
+Modules can be removed and refitted at the Workshop, out of combat, at no
+cost. They cannot be swapped in the field. Permanence would make the early
+choices feel like traps; free refits keep the choice live without turning the
+menu into micromanagement.
+
+## Module tiers
+
+Only the Third Arm has Mk II and Mk III. Everything else is single tier:
+modules are situational choices, not a second progression track.
 
 ## The Third Arm
 
@@ -61,9 +84,11 @@ frame; the Workshop is the recovery path. See DESIGN.md, "Manipulator".
   non-specialist answer to the lost human medic.
 - Targeting Module: flat aim bonus. A filler, kept cheap so module choice is
   not always "the interesting one".
-- Shield Projector: two slots — the expensive module. Emits cover for adjacent
-  machines (half cover, or full at Mk II). Turns a light frame into a support
-  platform. Distinct from the heavy's intrinsic cover, which is personal only.
+- Shield Projector: emits cover for adjacent machines (half cover, full at
+  Mk II). Turns a light frame into a support platform. Distinct from the
+  heavy's intrinsic cover, which is personal only. Costs one slot, not two —
+  the occupied-frame problem it caused at two slots outweighed the cost of
+  making it cheap.
 
 ## Weapons modules
 
@@ -72,11 +97,21 @@ frame; the Workshop is the recovery path. See DESIGN.md, "Manipulator".
 - Overdrive Core: extra action per turn while powered, drains the frame's
   power. The running cost is the balance lever.
 
-## Open items
+## Status
 
-- Exact alloy/elerium costs and build times.
-- Whether Plating is armour (flat damage reduction) or HP pool. Armour is the
-  heavy's identity; keep Plating modest.
-- Whether modules are removable or permanent once mounted. Permanent makes
-  the choice heavier; removable makes refits a micromanagement chore.
-- Module tiers: does every module have Mk II/III, or only the Third Arm?
+No open items. The costs above are placeholder numbers meant to be tuned once
+the items exist in game.
+
+## Implementation (first slice, in the repo)
+
+`Src/MachineWarfare/Classes/MachineWarfare_Items.uc` defines `MW_ThirdArm` as
+an `X2EquipmentTemplate` in `eInvSlot_Utility` that grants
+`Interact_PlantBomb`, `Interact_TakeVial` and `Interact_StasisTube` — the three
+abilities vanilla adds in `X2Character_DefaultCharacters`, which is what makes
+human soldiers able to interact at all. Because the abilities come from the
+item instead of the character template, any frame with a utility slot can
+carry the manipulator.
+
+Unlocked by the `MW_ThirdArm` tech (a Proving Ground project) in
+`X2StrategyElement_MachineWarfareTechs.uc`: 5 AlienAlloy, one staffer-week.
+The item itself costs 5 AlienAlloy and 25 Supplies.

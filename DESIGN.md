@@ -209,12 +209,15 @@ were never aware. Squad going loud does not burn the disguise.
   new AI system.
 - Pod composition recompute must fire on pod merge and on reinforcement.
 
-## OPEN
+## DECIDED
 
-- Retry behaviour on an interrupted scan: settled as no retry (scanner gives up
-  as satisfied). Confirm this holds if the bot later attacks that pod normally.
-- Rear sector width for the heavy's cover: set to roughly +-60 degrees off dead
-  aft (narrow front). Confirm the exact cone when it is coded.
-- Whether modules are per-bot slots (settled: yes, slots come with the frame)
-  versus global roster upgrades.
-- Scaffold numbers for scanner frequency across difficulty.
+- Scanner retry: settled as no retry. The scanner believes it found nothing and
+  never scans again that mission. It still reverts to plain sight rules: if the
+  bot visibly attacks that pod later, the normal LOS break applies, and the
+  scanner's verdict only kills its scanning.
+- Rear sector width: +-60 degrees off dead aft, confirmed; exact cone to be
+  verified when coded.
+- Modules are per-bot slots, and slots come with the frame. Global roster
+  upgrades were rejected.
+- Scanner frequency by difficulty: Veteran 1/5 of pods, Commander 1/3, Legend
+  1/2. Scanner presence is visible at short range once the pod is spotted.

@@ -4,8 +4,9 @@ An XCOM 2: War of the Chosen overhaul in which the
 soldier roster is entirely machines: SPARKs, SHIVs, MECs, drones and rebuilt
 enemy hardware. No human soldiers.
 
-Status: **design phase**. There is no playable mod yet. The rules live in
-[DESIGN.md](DESIGN.md) and are being settled one decision at a time.
+Status: **early implementation**. The design is settled through discussion;
+the first code slice (the Third Arm manipulator item) is in the repo. The rules
+live in [DESIGN.md](DESIGN.md).
 
 ## What this is
 
@@ -25,10 +26,27 @@ Status: **design phase**. There is no playable mod yet. The rules live in
 
 ## Repository layout
 
-    DESIGN.md     the settled rules and the open questions
+    DESIGN.md     the settled rules and the decisions
     MODULES.md    what the Mecha Workshop produces and what each slot buys
     SALVAGE.md    which enemy becomes which frame
+    Src/          UnrealScript sources (package MachineWarfare)
+    Config/       mod config (DLC info registration)
+    Localization/ item and tech strings
+    Makefile      check / package / install
     LICENSE       MIT
+
+## Building
+
+Building the mod requires the Windows XCOM 2 SDK (ModBuddy) to compile the
+UnrealScript sources into `Script/MachineWarfare.u`. That toolchain does not
+exist on Linux, so the repo itself only provides:
+
+    make check     sanity-check the mod files and localisation strings
+    make package   build dist/MachineWarfare.zip
+    make install   unzip into the game's Mods directory (MODS_DIR overridable)
+
+Compile `Src/MachineWarfare` with the SDK, drop the resulting `.u` into
+`Script/`, then package.
 
 ## Contributing
 

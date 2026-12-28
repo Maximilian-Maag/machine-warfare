@@ -1,0 +1,11 @@
+[MW_ThirdArm X2EquipmentTemplate]
+FriendlyName="Third Arm"
+FriendlyNamePlural="Third Arms"
+BriefSummary="A manipulator arm fitted into a free module slot. Lets a machine do the hands-on work the campaign reserves for people."
+TacticalText="<Bullet/> Grants the interactions machines otherwise lack: plant X4 charges, take the Blacksite vial, take the stasis suit.\n<Bullet/> Fits any frame with a free slot. The heavy frame has none."
+
+[MW_ThirdArm X2TechTemplate]
+DisplayName="Third Arm"
+Summary="If a machine is going to do the work of a person, it needs the hands of one. Shen can build a manipulator arm into a spare module socket."
+CodeName="Hand"
+LongDescription="Shen's notes: the machines we field have the firepower of a squad and none of the thumbs. The interactions the campaign depends on - the vial, the charges, the tube - are all one thing: a hand, at the right moment. The frame has the socket. The arm has the actuator. Build it once and any frame with a free slot can wear it."
