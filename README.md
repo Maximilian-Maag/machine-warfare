@@ -37,23 +37,31 @@ live in [DESIGN.md](DESIGN.md).
 
 ## Building
 
-Building the mod requires the Windows XCOM 2 SDK — Steam app 299990, "XCOM 2
-Development Tools", free under Library > Tools for owners of the game. The
-game itself runs under Proton here, so the SDK's commandlet has to be run
-through the same Proton prefix; the exact `XComGame.exe make -mod=MachineWarfare`
-invocation still has to be confirmed once the SDK is installed.
-
-Without the SDK the repo provides:
+Building needs the Windows XCOM 2 SDK — Steam app 299990, "XCOM 2 Development
+Tools", free under Library > Tools for owners of the game. War of the Chosen
+mods need the separate WotC SDK as well (app 602410, "XCOM 2 War of the Chosen
+Development Tools", 1.6 GB). The game runs under Proton here, so the SDK's
+script compiler (the UnrealEd `make` commandlet) is run through the same
+Proton install.
 
     make check     sanity-check the mod files and localisation strings
-    make package   build dist/MachineWarfare.zip
+    make build     compile Src/MachineWarfare/Classes into build/MachineWarfare.u
+    make package   build dist/MachineWarfare.zip (includes the .u if built)
     make install   unzip into the game's Mods directory
+    make clean     drop dist/ and build/
+
+`make build` copies the .uc files into the SDK's `Development/Src/` tree,
+registers the package in the SDK's `XComGame/Config/XComEngine.ini`
+(`EditPackages=MachineWarfare` — the compiler ignores the `-mods` switch under
+Proton), and runs `XComGame.com make -nopause -unattended` as
+`STEAM_COMPAT_DATA_PATH=… protondata/299990 proton run ./XComGame.com …`.
+Without the SDK the other targets still work.
 
 On this machine the mods directory is the Proton prefix:
 `~/.steam/steam/steamapps/compatdata/268500/pfx/drive_c/users/steamuser/Documents/my games/XCOM2 War of the Chosen/XComGame/Mods`
 (that is what `ModRootDirs=../../XcomGame/Mods/` resolves to). `make install`
-already points there. Without a compiled `Script/MachineWarfare.u` the folder
-shows up but changes nothing.
+points there. Without a compiled `Script/MachineWarfare.u` the folder shows up
+but changes nothing.
 
 ## Contributing
 

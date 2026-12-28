@@ -25,7 +25,7 @@ static function X2DataTemplate CreateModuleTechTemplate(name TemplateName, strin
 
 	`CREATE_X2TEMPLATE(class'X2TechTemplate', Template, TemplateName);
 
-	Template.PointsToComplete = StafferXDays(1, 7);
+	Template.PointsToComplete = class'X2StrategyElement_DefaultTechs'.static.StafferXDays(1, 7);
 	Template.SortingTier = 1;
 	Template.strImage = Image;
 	Template.bProvingGround = true;

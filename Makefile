@@ -1,6 +1,7 @@
 MOD      := MachineWarfare
 DIST     := dist
 ZIP      := $(DIST)/$(MOD).zip
+BUILD    := build
 
 # Where the game reads local (non-workshop) mods from. On this machine the
 # game runs under Proton, so the mods folder sits in the Proton prefix's
@@ -11,7 +12,16 @@ MODS_DIR ?= $(HOME)/.steam/steam/steamapps/compatdata/268500/pfx/drive_c/users/s
 
 MOD_FILES := $(MOD).XComMod Config Localization Src
 
-.PHONY: check package install clean
+# --- Windows SDK, run through Proton -----------------------------------------
+# The SDK's script compiler (UnrealEd make commandlet) is a Windows binary, so
+# it runs under the same Proton install the game uses. SDK_DIR is the base
+# "XCOM 2 Development Tools" (app 299990).
+SDK_DIR   ?= $(HOME)/Games/Steam/steamapps/common/XCOM 2 SDK
+PROTON    ?= $(HOME)/Games/Steam/steamapps/common/Proton 9.0 (Beta)/proton
+PROTON_DATA ?= $(HOME)/.steam/steam/steamapps/compatdata/299990
+PROTON_CLIENT ?= $(HOME)/Games/Steam
+
+.PHONY: check package install build clean
 
 # Sanity checks that do not need the Windows SDK.
 check:
@@ -23,9 +33,28 @@ check:
 	done
 	@echo "check ok"
 
+# Compile Src/$(MOD)/Classes into $(BUILD)/$(MOD).u with the SDK's make
+# commandlet. The commandlet only compiles packages listed in
+# XComEngine.ini's [Editor.EditorEngine] EditPackages block, and its -mods
+# switch does not add the package under Proton, so the package is registered
+# in the SDK's XComEngine.ini once (idempotent) before the build.
+build: check
+	@mkdir -p "$(SDK_DIR)/Development/Src/$(MOD)/Classes" $(BUILD)
+	@cp Src/$(MOD)/Classes/*.uc "$(SDK_DIR)/Development/Src/$(MOD)/Classes/"
+	@grep -q "^EditPackages=$(MOD)$$" "$(SDK_DIR)/XComGame/Config/XComEngine.ini" || \
+		perl -0pi -e 's/^(EditPackages=XComEditor\r?$$)/$$1\r\nEditPackages=$(MOD)\r/m' \
+			"$(SDK_DIR)/XComGame/Config/XComEngine.ini"
+	@cd "$(SDK_DIR)/Binaries/Win64" && \
+		STEAM_COMPAT_DATA_PATH="$(PROTON_DATA)" \
+		STEAM_COMPAT_CLIENT_INSTALL_PATH="$(PROTON_CLIENT)" \
+		"$(PROTON)" run ./XComGame.com make -nopause -unattended >"$(CURDIR)/$(BUILD)/compile.log" 2>&1
+	@cp "$(SDK_DIR)/XComGame/Script/$(MOD).u" $(BUILD)/$(MOD).u
+	@echo "built $(BUILD)/$(MOD).u"
+
 package: check
 	@rm -rf $(DIST) && mkdir -p $(DIST)/$(MOD)
 	@cp -r $(MOD_FILES) $(DIST)/$(MOD)/
+	@if [ -f $(BUILD)/$(MOD).u ]; then mkdir -p $(DIST)/$(MOD)/Script && cp $(BUILD)/$(MOD).u $(DIST)/$(MOD)/Script/; fi
 	@(cd $(DIST)/$(MOD) && zip -qr ../$(MOD).zip .)
 	@echo "packaged $(ZIP)"
 
@@ -35,4 +64,4 @@ install: package
 	@echo "installed to $(MODS_DIR)/$(MOD)"
 
 clean:
-	@rm -rf $(DIST)
+	@rm -rf $(DIST) $(BUILD)
