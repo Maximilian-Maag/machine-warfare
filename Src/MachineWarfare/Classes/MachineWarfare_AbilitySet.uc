@@ -1,0 +1,102 @@
+class MachineWarfare_AbilitySet extends X2Ability;
+
+// Passive stat abilities granted by Machine Warfare modules. Same shape as the
+// vanilla item-granted abilities (X2Ability_ItemGrantedAbilitySet:
+// NanofiberVestBonus / PlatedVestBonus): an effect applied to the wearer on
+// tactical start, never shown as an activatable icon.
+static function array<X2DataTemplate> CreateTemplates()
+{
+	local array<X2DataTemplate> Templates;
+
+	Templates.AddItem(PlatingBonusAbility());
+	Templates.AddItem(TargetingModuleBonusAbility());
+	Templates.AddItem(SensorArrayBonusAbility());
+
+	return Templates;
+}
+
+// +1 armour. Armour is ArmorMitigation with an ArmorChance of 100, matching
+// how PlatedVest grants its armour point in vanilla.
+static function X2AbilityTemplate PlatingBonusAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_PersistentStatChange Effect;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_PlatingBonus');
+	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_item_nanofibervest";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+	Template.bDisplayInUITacticalText = false;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	Effect = new class'X2Effect_PersistentStatChange';
+	Effect.BuildPersistentEffect(1, true, false, false);
+	Effect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	Effect.AddPersistentStatChange(eStat_ArmorChance, 100);
+	Effect.AddPersistentStatChange(eStat_ArmorMitigation, 1);
+	Template.AddTargetEffect(Effect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}
+
+// +8 aim.
+static function X2AbilityTemplate TargetingModuleBonusAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_PersistentStatChange Effect;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_TargetingModuleBonus');
+	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_deadeye";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+	Template.bDisplayInUITacticalText = false;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	Effect = new class'X2Effect_PersistentStatChange';
+	Effect.BuildPersistentEffect(1, true, false, false);
+	Effect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	Effect.AddPersistentStatChange(eStat_Offense, 8);
+	Template.AddTargetEffect(Effect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}
+
+// +2 sight radius.
+static function X2AbilityTemplate SensorArrayBonusAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_PersistentStatChange Effect;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_SensorArrayBonus');
+	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_intrusionprotocol";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+	Template.bDisplayInUITacticalText = false;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	Effect = new class'X2Effect_PersistentStatChange';
+	Effect.BuildPersistentEffect(1, true, false, false);
+	Effect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	Effect.AddPersistentStatChange(eStat_SightRadius, 2);
+	Template.AddTargetEffect(Effect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}

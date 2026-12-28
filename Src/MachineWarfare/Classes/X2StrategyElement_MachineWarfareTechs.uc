@@ -1,31 +1,37 @@
 class X2StrategyElement_MachineWarfareTechs extends X2StrategyElement;
 
-// Research entries owned by Machine Warfare. The third arm is a Proving
-// Ground project, matching the design: the Mecha Workshop builds modules
-// behind a research gate.
+// Research entries owned by Machine Warfare. Every module is a Proving Ground
+// project, matching the design: the Mecha Workshop builds modules behind a
+// research gate.
 static function array<X2DataTemplate> CreateTemplates()
 {
 	local array<X2DataTemplate> Techs;
 
-	Techs.AddItem(CreateThirdArmTechTemplate());
+	Techs.AddItem(CreateModuleTechTemplate('MW_ThirdArm', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit", 5));
+	Techs.AddItem(CreateModuleTechTemplate('MW_Plating', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Nanofiber_Materials", 3));
+	Techs.AddItem(CreateModuleTechTemplate('MW_TargetingModule', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Modular_Weapons", 3));
+	Techs.AddItem(CreateModuleTechTemplate('MW_SensorArray', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Advent_Officer", 3));
 
 	return Techs;
 }
 
-static function X2DataTemplate CreateThirdArmTechTemplate()
+// One Proving Ground project per module: a week of staff time and a little
+// alloy. Deliberately cheap and ungated so the Gremlin's death never locks the
+// campaign (see DESIGN.md, "Manipulator").
+static function X2DataTemplate CreateModuleTechTemplate(name TemplateName, string Image, int AlloyCost)
 {
 	local X2TechTemplate Template;
 	local ArtifactCost Resources;
 
-	`CREATE_X2TEMPLATE(class'X2TechTemplate', Template, 'MW_ThirdArm');
+	`CREATE_X2TEMPLATE(class'X2TechTemplate', Template, TemplateName);
 
 	Template.PointsToComplete = StafferXDays(1, 7);
 	Template.SortingTier = 1;
-	Template.strImage = "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit";
+	Template.strImage = Image;
 	Template.bProvingGround = true;
 
 	Resources.ItemTemplateName = 'AlienAlloy';
-	Resources.Quantity = 5;
+	Resources.Quantity = AlloyCost;
 	Template.Cost.ResourceCosts.AddItem(Resources);
 
 	return Template;

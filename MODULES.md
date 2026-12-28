@@ -115,3 +115,19 @@ carry the manipulator.
 Unlocked by the `MW_ThirdArm` tech (a Proving Ground project) in
 `X2StrategyElement_MachineWarfareTechs.uc`: 5 AlienAlloy, one staffer-week.
 The item itself costs 5 AlienAlloy and 25 Supplies.
+
+Three more modules are implemented the same way, each with a passive ability
+in `MachineWarfare_AbilitySet.uc` built on `X2Effect_PersistentStatChange`
+(the pattern vanilla uses for the Nanoscale and Plated vests):
+
+    MW_Plating           +1 armour (ArmorMitigation 1, ArmorChance 100)   4 Alloy
+    MW_TargetingModule   +8 aim (Offense)                                 3 Alloy
+    MW_SensorArray       +2 sight radius (SightRadius)                    3 Alloy
+
+Each has its own Proving Ground tech (3 Alloy). Icon paths are vanilla asset
+names; if any are wrong in WotC they will show as missing icons, not break the
+templates.
+
+Not yet implemented: Jump Jets, Hover Conversion, Signal Jammer, Shield
+Projector, Pile Bunker, Repair Rig, Overdrive Core, Trojan Suite. These need
+new gameplay code (movement/cover/AI hooks) rather than stat effects.

@@ -4,8 +4,56 @@ FriendlyNamePlural="Third Arms"
 BriefSummary="A manipulator arm fitted into a free module slot. Lets a machine do the hands-on work the campaign reserves for people."
 TacticalText="<Bullet/> Grants the interactions machines otherwise lack: plant X4 charges, take the Blacksite vial, take the stasis suit.\n<Bullet/> Fits any frame with a free slot. The heavy frame has none."
 
+[MW_Plating X2EquipmentTemplate]
+FriendlyName="Plating"
+FriendlyNamePlural="Plating"
+BriefSummary="A bolted-on armour plate. One point of armour, nothing else."
+TacticalText="<Bullet/> Grants +1 armour.\n<Bullet/> Occupies one module slot."
+
+[MW_TargetingModule X2EquipmentTemplate]
+FriendlyName="Targeting Module"
+FriendlyNamePlural="Targeting Modules"
+BriefSummary="A rangefinder and a better algorithm. The frame shoots straighter."
+TacticalText="<Bullet/> Grants +8 aim.\n<Bullet/> Occupies one module slot."
+
+[MW_SensorArray X2EquipmentTemplate]
+FriendlyName="Sensor Array"
+FriendlyNamePlural="Sensor Arrays"
+BriefSummary="A mast of listening gear. Sees further, spots pods sooner."
+TacticalText="<Bullet/> Grants +2 sight radius.\n<Bullet/> Occupies one module slot."
+
 [MW_ThirdArm X2TechTemplate]
 DisplayName="Third Arm"
 Summary="If a machine is going to do the work of a person, it needs the hands of one. Shen can build a manipulator arm into a spare module socket."
 CodeName="Hand"
 LongDescription="Shen's notes: the machines we field have the firepower of a squad and none of the thumbs. The interactions the campaign depends on - the vial, the charges, the tube - are all one thing: a hand, at the right moment. The frame has the socket. The arm has the actuator. Build it once and any frame with a free slot can wear it."
+
+[MW_Plating X2TechTemplate]
+DisplayName="Armour Plating"
+Summary="A plate, cut to fit a module socket. Nothing clever, but nothing that misses either."
+CodeName="Plate"
+LongDescription="Shen's notes: there is no dissertation in this one. A plate of alloy on a frame that was never built to take a hit. It costs a socket that could have held something with a brain in it."
+
+[MW_TargetingModule X2TechTemplate]
+DisplayName="Targeting Module"
+Summary="Range data and a better firing solution. The cheapest way to make a machine shoot straight."
+CodeName="Sight"
+LongDescription="Shen's notes: half the misses are not the machine's fault, they are bad range data. Feed it better numbers and it stops wasting rounds."
+
+[MW_SensorArray X2TechTemplate]
+DisplayName="Sensor Array"
+Summary="A mast of passive listening gear. It sees the pod before the pod sees it."
+CodeName="Ear"
+LongDescription="Shen's notes: a sensor mast on a stalk. It does not shoot and it does not armour anything. It just means the squad knows what is around the corner before it is around the corner."
+
+[MW_PlatingBonus X2AbilityTemplate]
+LocFriendlyName="Plating"
+LocLongDescription="+1 armour from bolted-on plating."
+
+[MW_TargetingModuleBonus X2AbilityTemplate]
+LocFriendlyName="Targeting Module"
+LocLongDescription="+8 aim from the targeting module."
+
+[MW_SensorArrayBonus X2AbilityTemplate]
+LocFriendlyName="Sensor Array"
+LocLongDescription="+2 sight radius from the sensor array."
