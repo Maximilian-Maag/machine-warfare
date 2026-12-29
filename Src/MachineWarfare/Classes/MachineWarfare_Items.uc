@@ -126,6 +126,7 @@ static function X2DataTemplate CreateJumpJets()
 	local X2EquipmentTemplate Template;
 
 	Template = NewModuleTemplate('MW_JumpJets', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template.Abilities.AddItem('IcarusJump');
 	Template.Requirements.RequiredTechs.AddItem('MW_JumpJets');
 	AddCost(Template, 'AlienAlloy', 3);
 	AddCost(Template, 'EleriumDust', 3);
@@ -162,6 +163,7 @@ static function X2DataTemplate CreateShieldProjector()
 	local X2EquipmentTemplate Template;
 
 	Template = NewModuleTemplate('MW_ShieldProjector', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template.Abilities.AddItem('EnergyShield');
 	Template.Requirements.RequiredTechs.AddItem('MW_ShieldProjector');
 	AddCost(Template, 'AlienAlloy', 6);
 	AddCost(Template, 'EleriumDust', 8);
