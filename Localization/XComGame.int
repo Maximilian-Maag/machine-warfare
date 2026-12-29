@@ -256,3 +256,35 @@ LocHelpText="The enemy ignores the frame until it attacks."
 LocFriendlyName="Emergency Disengage"
 LocLongDescription="One free move per mission once the disguise is blown."
 LocHelpText="The frame steps back out of sight; the squad has to reach it."
+[MW_MechaWorkshop X2FacilityTemplate]
+DisplayName="Mecha Workshop"
+Summary="Builds module kits for the frames. An engineer on staff shortens module build time."
+CompletedSummary="Mecha Workshop online."
+
+[MW_RefitBay X2FacilityTemplate]
+DisplayName="Refit Bay"
+Summary="Rebuilds salvage from scan sites into fieldable frames."
+CompletedSummary="Refit Bay online."
+
+[MW_SalvageYard X2FacilityTemplate]
+DisplayName="Salvage Yard"
+Summary="Breaks down wrecks and captured ADVENT hardware into alloy."
+CompletedSummary="Salvage Yard online."
+
+[MW_TestRange X2FacilityTemplate]
+DisplayName="Test Range"
+Summary="Upgrades relic weapons through their tiers."
+CompletedSummary="Test Range online."
+
+[MW_ControlRoom X2FacilityTemplate]
+DisplayName="Control Room"
+Summary="Squad network bonuses. Replaces the Psi Lab."
+CompletedSummary="Control Room online."
+
+[MW_EngineerStaffSlot X2StaffSlotTemplate]
+EmptyText="Assign Engineer"
+LockedText="Slot locked"
+BonusText="Engineer bonus"
+BonusEmptyText="No engineer assigned"
+BonusDefaultText="Engineer assigned"
+GhostName="%UNITNAME"

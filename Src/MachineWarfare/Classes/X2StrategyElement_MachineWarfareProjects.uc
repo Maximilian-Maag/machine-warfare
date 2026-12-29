@@ -29,6 +29,7 @@ static function X2DataTemplate CreateBuildDroneTemplate()
 	AddCost(Template, 'AlienAlloy', 5);
 
 	Template.ResearchCompletedFn = BuildDrone;
+	Template.Requirements.RequiredFacilities.AddItem('MW_RefitBay');
 	SetAutopsyRequirement(Template, 'AutopsyAdventMEC');
 
 	return Template;
@@ -44,6 +45,7 @@ static function X2DataTemplate CreateBuildMECTemplate()
 	AddCost(Template, 'AlienAlloy', 10);
 
 	Template.ResearchCompletedFn = BuildMEC;
+	Template.Requirements.RequiredFacilities.AddItem('MW_RefitBay');
 	SetAutopsyRequirement(Template, 'AutopsyAdventMEC');
 
 	return Template;
@@ -60,6 +62,7 @@ static function X2DataTemplate CreateBuildHeavyTemplate()
 	AddCost(Template, 'EleriumDust', 5);
 
 	Template.ResearchCompletedFn = BuildHeavy;
+	Template.Requirements.RequiredFacilities.AddItem('MW_RefitBay');
 	SetAutopsyRequirement(Template, 'AutopsySectopod');
 
 	return Template;
@@ -75,6 +78,7 @@ static function X2DataTemplate CreateBuildCamoTemplate()
 	AddCost(Template, 'AlienAlloy', 10);
 
 	Template.ResearchCompletedFn = BuildCamo;
+	Template.Requirements.RequiredFacilities.AddItem('MW_RefitBay');
 	SetAutopsyRequirement(Template, 'AutopsySpectre');
 
 	return Template;

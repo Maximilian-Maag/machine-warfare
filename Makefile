@@ -24,7 +24,7 @@ PROTON    ?= $(HOME)/Games/Steam/steamapps/common/Proton 9.0 (Beta)/proton
 PROTON_DATA ?= $(HOME)/.steam/steam/steamapps/compatdata/602410
 PROTON_CLIENT ?= $(HOME)/Games/Steam
 
-.PHONY: check art package install build clean
+.PHONY: check art rooms package install build clean
 
 # Sanity checks that do not need the Windows SDK.
 check:
@@ -33,6 +33,7 @@ check:
 	@test -f Localization/XComGame.int || { echo "missing Localization/XComGame.int"; exit 1; }
 	@for t in $$(grep -rho "MW_[A-Za-z0-9][A-Za-z0-9_]*" Src | sort -u); do \
 		test -f Src/$(MOD)/Classes/$$t.uc && continue; \
+		test -f Content/$$t.upk && continue; \
 		grep -q "\[$$t " Localization/XComGame.int || { echo "no localisation for $$t"; exit 1; }; \
 	done
 	@echo "check ok"
@@ -81,7 +82,13 @@ art:
 	@cp Art/$(MOD)_Art.upk Content/$(MOD)_Art.upk
 	@echo "built Content/$(MOD)_Art.upk"
 
-package: check art
+# Room maps: copy the five vanilla Avenger room packages under MW_ names
+# (the cooked name table is compressed, so the file is copied whole; the
+# package name comes from the file name).
+rooms:
+	@python3 tools/make_room_maps.py
+
+package: check art rooms
 	@rm -rf $(DIST) && mkdir -p $(DIST)/$(MOD)
 	@cp -r $(MOD_FILES) $(DIST)/$(MOD)/
 	@if [ -f $(BUILD)/$(MOD).u ]; then mkdir -p $(DIST)/$(MOD)/Script && cp $(BUILD)/$(MOD).u $(DIST)/$(MOD)/Script/; fi

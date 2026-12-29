@@ -44,6 +44,9 @@ static function X2DataTemplate CreateModuleTechTemplate(name TemplateName, strin
 	Template.strImage = Image;
 	Template.bProvingGround = true;
 
+	// Modules are built in the Mecha Workshop.
+	Template.Requirements.RequiredFacilities.AddItem('MW_MechaWorkshop');
+
 	if (AlloyCost > 0)
 	{
 		Resources.ItemTemplateName = 'AlienAlloy';
