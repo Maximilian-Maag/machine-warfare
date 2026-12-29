@@ -100,9 +100,13 @@ After the PNG the bytes are (offsets relative to the export start):
   39459: 8, 8, 0, 8, ...
   39491: 4, 4, 0, 8, ...
 A second similar run starts at 43695 (128,128,0,1024...) - not identified.
-Records look like (SizeX, SizeY, 0, SizeBytes, SizeBytes, <id>, data); the
-first record's 8192 and the 128x128 record's 2048 do not line up with the
-square image sizes, so the exact mapping is still open.
+Records look like (SizeX, SizeY, 0, N, N, <id>, data). N is a DWORD count, not
+bytes: 128x128 -> 2048 DWORDs = 8192 bytes = DXT1 for 16384 px (4 bpp); 64x64 ->
+512 = 2048 bytes; 32x32 -> 128 = 512; 16x16 -> 32 = 128; 8x8 -> 8 = 32;
+4x4 -> 8 (32 bytes, padded above the 8-byte block minimum). That fixes the
+sizing rule; what is still open is that the 8-byte header at 28431 (8, 0, 8192,
+8192, ...) does not fit the same record shape, and the 4x4/1x1 tail entries use
+different counts (0x20), so more than one block shape exists in this export.
 
 ## Not done
 
