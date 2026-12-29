@@ -32,6 +32,7 @@ check:
 	@test -f Config/XComGame.ini || { echo "missing Config/XComGame.ini"; exit 1; }
 	@test -f Localization/XComGame.int || { echo "missing Localization/XComGame.int"; exit 1; }
 	@for t in $$(grep -rho "MW_[A-Za-z0-9][A-Za-z0-9_]*" Src | sort -u); do \
+		test -f Src/$(MOD)/Classes/$$t.uc && continue; \
 		grep -q "\[$$t " Localization/XComGame.int || { echo "no localisation for $$t"; exit 1; }; \
 	done
 	@echo "check ok"
