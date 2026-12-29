@@ -236,3 +236,16 @@ were never aware. Squad going loud does not burn the disguise.
   upgrades were rejected.
 - Scanner frequency by difficulty: Veteran 1/5 of pods, Commander 1/3, Legend
   1/2. Scanner presence is visible at short range once the pod is spotted.
+
+## Ability trees
+
+Every machine class carries a Long War sized tree: seven ranks (squaddie to
+colonel) with four ability slots each, so twenty-eight abilities per class.
+The first two slots of a rank are the free choice the promotion screen offers;
+the other two are bought with Ability Points in the Training Centre, whose
+ability-tree screen draws four branches per rank.
+
+The tables live in `tools/make_class_data.py`; `make classes` regenerates
+`Config/XComClassData.ini`. Frames keep their role: the Gremlin and Drone lean
+on the Specialist protocol list, the MEC and Shiv on the SPARK weapon list,
+the Heavy on armour and suppression, the Camo frame on stealth.

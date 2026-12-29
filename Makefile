@@ -85,10 +85,14 @@ art:
 # Room maps: copy the five vanilla Avenger room packages under MW_ names
 # (the cooked name table is compressed, so the file is copied whole; the
 # package name comes from the file name).
+classes:
+	@python3 tools/make_class_data.py >/dev/null
+	@echo "built Config/XComClassData.ini"
+
 rooms:
 	@python3 tools/make_room_maps.py
 
-package: check art rooms
+package: check art rooms classes
 	@rm -rf $(DIST) && mkdir -p $(DIST)/$(MOD)
 	@cp -r $(MOD_FILES) $(DIST)/$(MOD)/
 	@if [ -f $(BUILD)/$(MOD).u ]; then mkdir -p $(DIST)/$(MOD)/Script && cp $(BUILD)/$(MOD).u $(DIST)/$(MOD)/Script/; fi
