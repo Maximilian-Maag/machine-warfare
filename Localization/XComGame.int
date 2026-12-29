@@ -318,3 +318,7 @@ Summary="Strip a wreck for its alloy in the Salvage Yard."
 CodeName="Scrap"
 LongDescription="Every frame we lose leaves something behind. The yard makes sure the squad gets it back."
 
+[MW_HoverConversion X2AbilityTemplate]
+LocFriendlyName="Hover Conversion"
+LocLongDescription="The driving frame clears ladders and drops; its terrain limit is gone."
+LocHelpText="The frame can climb, drop down and take ladders."

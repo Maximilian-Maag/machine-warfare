@@ -34,24 +34,28 @@ static event OnLoadedSavedGame()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
 	class'MW_TrojanWatcher'.static.EnsureRegistered();
+	class'MW_FacilityBonuses'.static.EnsureRegistered();
 }
 
 static event OnLoadedSavedGameToStrategy()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
 	class'MW_TrojanWatcher'.static.EnsureRegistered();
+	class'MW_FacilityBonuses'.static.EnsureRegistered();
 }
 
 static event OnPostMission()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
 	class'MW_TrojanWatcher'.static.EnsureRegistered();
+	class'MW_FacilityBonuses'.static.EnsureRegistered();
 }
 
 static event OnExitPostMissionSequence()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
 	class'MW_TrojanWatcher'.static.EnsureRegistered();
+	class'MW_FacilityBonuses'.static.EnsureRegistered();
 }
 
 // New campaign: the vanilla start hands us four human rookies. Replace the
@@ -122,6 +126,7 @@ static event InstallNewCampaign(XComGameState StartState)
 
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
 	class'MW_TrojanWatcher'.static.EnsureRegistered();
+	class'MW_FacilityBonuses'.static.EnsureRegistered();
 }
 
 // Build one machine unit from its character template, class it and put it on

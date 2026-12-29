@@ -15,6 +15,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(CamoStealthBonusAbility());
 	Templates.AddItem(TrojanDisguiseAbility());
 	Templates.AddItem(EmergencyDisengageAbility());
+	Templates.AddItem(HoverConversionAbility());
 
 	return Templates;
 }
@@ -251,6 +252,41 @@ static function X2AbilityTemplate EmergencyDisengageAbility()
 	PointEffect.NumActionPoints = 1;
 	PointEffect.PointType = class'X2CharacterTemplateManager'.default.StandardActionPoint;
 	Template.AddTargetEffect(PointEffect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}
+
+// Hover Conversion: the driving frame loses its terrain limit. What the
+// driving template forbids are the vertical traversals (ladder, climb, jump
+// up, drop down), so the module flips them back on with the vanilla
+// persistent traversal-change effect; the frame keeps its own pawn and stats.
+static function X2AbilityTemplate HoverConversionAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_PersistentTraversalChange TraversalEffect;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_HoverConversion');
+	Template.IconImage = "img:///MachineWarfare_Art.module_hover_conversion";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	TraversalEffect = new class'X2Effect_PersistentTraversalChange';
+	TraversalEffect.BuildPersistentEffect(1, true, false, false);
+	TraversalEffect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	TraversalEffect.AddTraversalChange(eTraversal_ClimbLadder, true);
+	TraversalEffect.AddTraversalChange(eTraversal_ClimbOver, true);
+	TraversalEffect.AddTraversalChange(eTraversal_ClimbOnto, true);
+	TraversalEffect.AddTraversalChange(eTraversal_DropDown, true);
+	TraversalEffect.AddTraversalChange(eTraversal_JumpUp, true);
+	TraversalEffect.AddTraversalChange(eTraversal_Ramp, true);
+	Template.AddTargetEffect(TraversalEffect);
 
 	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
 

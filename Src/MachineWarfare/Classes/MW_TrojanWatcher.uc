@@ -40,6 +40,10 @@ static function EnsureRegistered()
 	{
 		`XEVENTMGR.RegisterForEvent(SourceObj, 'OnTacticalBeginPlay', class'MW_TrojanWatcher'.static.OnTacticalBeginPlay, ELD_OnStateSubmitted, 50, , true);
 	}
+	if (!`XEVENTMGR.IsRegistered(SourceObj, 'UnitGroupTurnBegun', ELD_OnStateSubmitted, class'MW_TrojanWatcher'.static.OnGroupTurnBegun))
+	{
+		`XEVENTMGR.RegisterForEvent(SourceObj, 'UnitGroupTurnBegun', class'MW_TrojanWatcher'.static.OnGroupTurnBegun, ELD_OnStateSubmitted, 50, , true);
+	}
 }
 
 static function MW_TrojanState GetState()
@@ -63,7 +67,15 @@ static function MW_TrojanState GetState()
 
 static function bool IsDisguised(XComGameState_Unit UnitState)
 {
-	return UnitState != none && UnitState.IsAlive() && UnitState.GetTeam() == eTeam_XCOM && UnitState.HasSoldierAbility('MW_TrojanDisguise');
+	local MW_TrojanState TrojanState;
+
+	if (UnitState == none || !UnitState.IsAlive() || UnitState.GetTeam() != eTeam_XCOM || !UnitState.HasSoldierAbility('MW_TrojanDisguise'))
+	{
+		return false;
+	}
+
+	TrojanState = GetState();
+	return TrojanState != none && TrojanState.RevealedUnitIDs.Find(UnitState.ObjectID) == INDEX_NONE;
 }
 
 // Can this enemy unit carry a scanner? (ADVENT officer / shieldbearer class)
@@ -175,6 +187,105 @@ static function bool GroupHasLivingMembers(XComGameState_AIGroup GroupState)
 		}
 	}
 	return false;
+}
+
+// The ADVENT twin of a frame: a pod accepts a disguised frame only if one of
+// its living members carries the same template family (DESIGN.md, "Trojan
+// disguise"). Frames without a twin (Gremlin, Drone, SPARK) are accepted
+// nowhere.
+static function string UnitFamily(XComGameState_Unit UnitState)
+{
+	local string TemplateName;
+
+	TemplateName = string(UnitState.GetMyTemplateName());
+	if (InStr(TemplateName, "MEC") >= 0 || InStr(TemplateName, "Shiv") >= 0)
+	{
+		return "MEC";
+	}
+	if (InStr(TemplateName, "Heavy") >= 0)
+	{
+		return "Sectopod";
+	}
+	if (InStr(TemplateName, "Camo") >= 0)
+	{
+		return "Spectre";
+	}
+	return "";
+}
+
+static function bool PodMatchesUnit(XComGameState_AIGroup GroupState, XComGameState_Unit UnitState)
+{
+	local XComGameStateHistory History;
+	local XComGameState_Unit Member;
+	local StateObjectReference MemberRef;
+	local string Family;
+
+	Family = UnitFamily(UnitState);
+	if (Family == "")
+	{
+		return false;
+	}
+
+	History = `XCOMHISTORY;
+	foreach GroupState.m_arrMembers(MemberRef)
+	{
+		Member = XComGameState_Unit(History.GetGameStateForObjectID(MemberRef.ObjectID));
+		if (Member != none && Member.IsAlive() && InStr(string(Member.GetMyTemplateName()), Family) >= 0)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// A pod with no matching member does not accept the disguise: once it can
+// see the frame, that pod is aware and the disguise is gone. Re-checked at
+// the start of every pod turn, which covers pods that gained or lost members.
+static function EventListenerReturn OnGroupTurnBegun(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
+{
+	local XComGameState_AIGroup GroupState;
+	local XComGameStateHistory History;
+	local XComGameState_Unit UnitState;
+	local MW_TrojanState TrojanState;
+	local XComGameState NewGameState;
+
+	GroupState = XComGameState_AIGroup(EventSource);
+	if (GroupState == none)
+	{
+		return ELR_NoInterrupt;
+	}
+
+	History = `XCOMHISTORY;
+	NewGameState = none;
+
+	foreach History.IterateByClassType(class'XComGameState_Unit', UnitState)
+	{
+		if (!IsDisguised(UnitState) || !GroupCanSeeUnit(GroupState, UnitState) || PodMatchesUnit(GroupState, UnitState))
+		{
+			continue;
+		}
+
+		TrojanState = GetState();
+		if (TrojanState != none && TrojanState.AwareGroupIDs.Find(GroupState.ObjectID) == INDEX_NONE)
+		{
+			if (NewGameState == none)
+			{
+				NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Machine Warfare: pod sees past the disguise");
+				TrojanState = MW_TrojanState(NewGameState.ModifyStateObject(class'MW_TrojanState', TrojanState.ObjectID));
+			}
+			TrojanState.AwareGroupIDs.AddItem(GroupState.ObjectID);
+		}
+
+		RevealUnit(UnitState);
+		`LOG("Machine Warfare: a pod with no matching machine saw through the disguise");
+	}
+
+	if (NewGameState != none)
+	{
+		`XCOMGAME.GameRuleset.SubmitGameState(NewGameState);
+	}
+
+	return ELR_NoInterrupt;
 }
 
 // The disguised frame attacked: every pod that could see it is now aware.
@@ -309,9 +420,22 @@ static function ReapplyDisguise(XComGameState_Unit UnitState)
 	local XComGameState_Unit NewUnit;
 	local X2Effect_Shadow Effect;
 	local EffectAppliedData Params;
+	local MW_TrojanState TrojanState;
+	local int Idx;
 
 	NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Machine Warfare: re-disguise");
 	NewUnit = XComGameState_Unit(NewGameState.ModifyStateObject(class'XComGameState_Unit', UnitState.ObjectID));
+
+	TrojanState = GetState();
+	if (TrojanState != none)
+	{
+		TrojanState = MW_TrojanState(NewGameState.ModifyStateObject(class'MW_TrojanState', TrojanState.ObjectID));
+		Idx = TrojanState.RevealedUnitIDs.Find(UnitState.ObjectID);
+		if (Idx != INDEX_NONE)
+		{
+			TrojanState.RevealedUnitIDs.Remove(Idx, 1);
+		}
+	}
 
 	Effect = new class'X2Effect_Shadow';
 	Effect.BuildPersistentEffect(1, true, false, false);
@@ -403,9 +527,18 @@ static function RevealUnit(XComGameState_Unit UnitState)
 	local XComGameState_Effect NewEffect;
 	local StateObjectReference EffectRef;
 	local X2Effect_Persistent PersistentEffect;
+	local MW_TrojanState TrojanState;
 
 	History = `XCOMHISTORY;
 	NewGameState = none;
+
+	TrojanState = GetState();
+	if (TrojanState != none && TrojanState.RevealedUnitIDs.Find(UnitState.ObjectID) == INDEX_NONE)
+	{
+		NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Machine Warfare: disguise gone");
+		TrojanState = MW_TrojanState(NewGameState.ModifyStateObject(class'MW_TrojanState', TrojanState.ObjectID));
+		TrojanState.RevealedUnitIDs.AddItem(UnitState.ObjectID);
+	}
 
 	foreach UnitState.AffectedByEffects(EffectRef)
 	{

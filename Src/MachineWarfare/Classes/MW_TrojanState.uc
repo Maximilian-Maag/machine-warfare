@@ -13,3 +13,8 @@ var array<int> ScannerGroupIDs;
 // Scanner groups whose scan is resolving on their next turn (Signal Jammer
 // buys that one extra turn).
 var array<int> ScanPendingGroupIDs;
+
+// Frames whose disguise is gone for this mission (scanner verdict, a pod
+// with no matching member, or an attack). Cleared when the disguise is
+// re-established.
+var array<int> RevealedUnitIDs;

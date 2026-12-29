@@ -328,5 +328,14 @@ static function BreakdownWreck(XComGameState NewGameState, XComGameState_Tech Te
 	}
 
 	XComHQ = XComGameState_HeadquartersXCom(NewGameState.ModifyStateObject(class'XComGameState_HeadquartersXCom', XComHQ.ObjectID));
-	XComHQ.AddResource(NewGameState, 'AlienAlloy', 8);
+
+	// A staffed engineer in the Salvage Yard gets a better yield.
+	if (class'MW_FacilityBonuses'.static.FacilityHasEngineer('MW_SalvageYard'))
+	{
+		XComHQ.AddResource(NewGameState, 'AlienAlloy', 12);
+	}
+	else
+	{
+		XComHQ.AddResource(NewGameState, 'AlienAlloy', 8);
+	}
 }
