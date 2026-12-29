@@ -44,13 +44,29 @@ build: check
 	@test -d "$(SDK_DIR)/Development/Src" || cp -r "$(SDK_DIR)/Development/SrcOrig" "$(SDK_DIR)/Development/Src"
 	@mkdir -p "$(SDK_DIR)/Development/Src/$(MOD)/Classes" $(BUILD)
 	@cp Src/$(MOD)/Classes/*.uc "$(SDK_DIR)/Development/Src/$(MOD)/Classes/"
-	@grep -q "^EditPackages=$(MOD)$$" "$(SDK_DIR)/XComGame/Config/XComEngine.ini" || \
+	@grep -q "^EditPackages=$(MOD)" "$(SDK_DIR)/XComGame/Config/XComEngine.ini" || \
 		perl -0pi -e 's/^(EditPackages=XComEditor\r?$$)/$$1\r\nEditPackages=$(MOD)\r/m' \
 			"$(SDK_DIR)/XComGame/Config/XComEngine.ini"
+	@# The make commandlet skips every package that is listed in the Script
+	@# manifest or whose .u already exists on disk, so both have to go
+	@# before the compile or the mod is silently not rebuilt.
+	@if [ -f "$(SDK_DIR)/XComGame/Script/Manifest.txt" ]; then \
+		grep -v " $(MOD) " "$(SDK_DIR)/XComGame/Script/Manifest.txt" > "$(SDK_DIR)/XComGame/Script/Manifest.txt.tmp"; \
+		mv "$(SDK_DIR)/XComGame/Script/Manifest.txt.tmp" "$(SDK_DIR)/XComGame/Script/Manifest.txt"; \
+	fi
+	@rm -f "$(SDK_DIR)/XComGame/Script/$(MOD).u"
+	@# proton returns before the commandlet has exited, and two commandlets
+	@# running at once corrupt each other's output, so wait for stragglers.
+	@while pgrep -x XComGame.com >/dev/null 2>&1 || pgrep -x XComGame.exe >/dev/null 2>&1; do sleep 1; done
 	@cd "$(SDK_DIR)/Binaries/Win64" && \
 		STEAM_COMPAT_DATA_PATH="$(PROTON_DATA)" \
 		STEAM_COMPAT_CLIENT_INSTALL_PATH="$(PROTON_CLIENT)" \
 		"$(PROTON)" run ./XComGame.com make -nopause -unattended >"$(CURDIR)/$(BUILD)/compile.log" 2>&1
+	@while pgrep -x XComGame.com >/dev/null 2>&1 || pgrep -x XComGame.exe >/dev/null 2>&1; do sleep 1; done
+	@if [ ! -f "$(SDK_DIR)/XComGame/Script/$(MOD).u" ]; then \
+		grep -E "Error|Failure" "$(SDK_DIR)/XComGame/Logs/Launch.log" | head -20; \
+		echo "compile failed, no $(MOD).u"; exit 1; \
+	fi
 	@cp "$(SDK_DIR)/XComGame/Script/$(MOD).u" $(BUILD)/$(MOD).u
 	@echo "built $(BUILD)/$(MOD).u"
 

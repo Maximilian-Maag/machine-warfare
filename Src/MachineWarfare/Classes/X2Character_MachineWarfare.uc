@@ -74,6 +74,11 @@ static function X2CharacterTemplate CreateGremlinSoldier()
 	CharTemplate.strPawnArchetypes.AddItem("GameUnit_GremlinMk1.ARC_GameUnit_GremlinMk1");
 
 	CharTemplate.DefaultLoadout = 'SquaddieMWGremlin';
+	CharTemplate.DefaultSoldierClass = 'MW_Gremlin';
+
+	// Human name generator for now; the SPARK generator lives in DLC_3, which
+	// is compiled after this package, so it cannot be referenced from here.
+	CharTemplate.CharacterGeneratorClass = class'XGCharacterGenerator';
 
 	CharTemplate.Abilities.AddItem('RobotImmunities');
 
