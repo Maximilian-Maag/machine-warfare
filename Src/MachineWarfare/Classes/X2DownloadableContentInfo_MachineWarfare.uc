@@ -19,6 +19,8 @@ static event OnPostTemplatesCreated()
 		`LOG("Machine Warfare: templates loaded");
 	}
 
+	class'X2StrategyElement_MachineWarfareFacilities'.static.ApplyVanillaPatches();
+
 	// Probe: the character template and soldier class are what the first
 	// mission's roster swap depends on.
 	`LOG("Machine Warfare: gremlin char template " $ (class'X2CharacterTemplateManager'.static.GetCharacterTemplateManager().FindCharacterTemplate('MW_GremlinSoldier') != none)

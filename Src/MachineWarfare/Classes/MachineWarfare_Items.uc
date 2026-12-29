@@ -19,6 +19,8 @@ static function array<X2DataTemplate> CreateTemplates()
 	Items.AddItem(CreateOverdriveCore());
 	Items.AddItem(CreateTrojanSuite());
 	Items.AddItem(CreateRelicRifle());
+	Items.AddItem(CreateRelicRifleMk2());
+	Items.AddItem(CreateRelicRifleMk3());
 
 	return Items;
 }
@@ -233,12 +235,28 @@ static function X2DataTemplate CreateTrojanSuite()
 
 // The relic weapon: a one-of-a-kind rifle (one per campaign - the Proving
 // Ground project that yields it is not repeatable). Its worth is the effect
-// rather than the damage: two upgrade slots and an innate aim bonus.
+// rather than the damage: two upgrade slots and an innate aim bonus. The
+// Test Range upgrades it through three tiers.
 static function X2DataTemplate CreateRelicRifle()
+{
+	return CreateRelicRifleTier('MW_RelicRifle', 3, 1, 1, 5, 5);
+}
+
+static function X2DataTemplate CreateRelicRifleMk2()
+{
+	return CreateRelicRifleTier('MW_RelicRifleMk2', 4, 2, 1, 7, 7);
+}
+
+static function X2DataTemplate CreateRelicRifleMk3()
+{
+	return CreateRelicRifleTier('MW_RelicRifleMk3', 5, 3, 2, 10, 10);
+}
+
+static function X2DataTemplate CreateRelicRifleTier(name TemplateName, int DamageBonus, int CritBonus, int PierceBonus, int AimBonus, int CritChanceBonus)
 {
 	local X2WeaponTemplate Template;
 
-	`CREATE_X2TEMPLATE(class'X2WeaponTemplate', Template, 'MW_RelicRifle');
+	`CREATE_X2TEMPLATE(class'X2WeaponTemplate', Template, TemplateName);
 	Template.WeaponPanelImage = "_ConventionalRifle";
 	Template.EquipSound = "Conventional_Weapon_Equip";
 
@@ -250,11 +268,11 @@ static function X2DataTemplate CreateRelicRifle()
 
 	Template.RangeAccuracy = class'X2Item_DefaultWeapons'.default.MEDIUM_CONVENTIONAL_RANGE;
 	Template.BaseDamage = class'X2Item_DefaultWeapons'.default.ASSAULTRIFLE_CONVENTIONAL_BASEDAMAGE;
-	Template.BaseDamage.Damage += 3;
-	Template.BaseDamage.Crit += 1;
-	Template.BaseDamage.Pierce += 1;
-	Template.Aim = 5;
-	Template.CritChance = 5;
+	Template.BaseDamage.Damage += DamageBonus;
+	Template.BaseDamage.Crit += CritBonus;
+	Template.BaseDamage.Pierce += PierceBonus;
+	Template.Aim = AimBonus;
+	Template.CritChance = CritChanceBonus;
 	Template.iClipSize = 4;
 	Template.iSoundRange = class'X2Item_DefaultWeapons'.default.ASSAULTRIFLE_CONVENTIONAL_ISOUNDRANGE;
 	Template.iEnvironmentDamage = class'X2Item_DefaultWeapons'.default.ASSAULTRIFLE_CONVENTIONAL_IENVIRONMENTDAMAGE;

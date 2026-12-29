@@ -87,3 +87,25 @@ static function X2DataTemplate CreateFacilityTemplate(name TemplateName, string 
 
 	return Template;
 }
+
+// The Control Room replaces the Psi Lab: robots cannot use psionics, so the
+// PsiChamber template is made permanently unavailable (a SpecialRequirements
+// delegate that always returns false keeps it out of the build list).
+static function ApplyVanillaPatches()
+{
+	local X2StrategyElementTemplateManager Manager;
+	local X2FacilityTemplate PsiChamber;
+
+	Manager = class'X2StrategyElementTemplateManager'.static.GetStrategyElementTemplateManager();
+	PsiChamber = X2FacilityTemplate(Manager.FindStrategyElementTemplate('PsiChamber'));
+	if (PsiChamber != none)
+	{
+		PsiChamber.Requirements.SpecialRequirementsFn = NeverBuildPsiLab;
+		`LOG("Machine Warfare: Psi Lab disabled, Control Room takes the room");
+	}
+}
+
+static function bool NeverBuildPsiLab()
+{
+	return false;
+}

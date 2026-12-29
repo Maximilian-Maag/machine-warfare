@@ -15,6 +15,9 @@ static function array<X2DataTemplate> CreateTemplates()
 	Techs.AddItem(CreateBuildHeavyTemplate());
 	Techs.AddItem(CreateBuildCamoTemplate());
 	Techs.AddItem(CreateBuildRelicRifleTemplate());
+	Techs.AddItem(CreateUpgradeRelicMk2Template());
+	Techs.AddItem(CreateUpgradeRelicMk3Template());
+	Techs.AddItem(CreateBreakdownWreckTemplate());
 
 	return Techs;
 }
@@ -207,4 +210,123 @@ static function CreateFrameSoldier(XComGameState NewGameState, name CharacterTem
 	UnitState.SetStatus(eStatus_Active);
 	UnitState.bNeedsNewClassPopup = false;
 	XComHQ.AddToCrew(NewGameState, UnitState);
+}
+
+// --- Test Range: relic rifle tiers ------------------------------------------
+// Each upgrade consumes the previous rifle and hands back the next tier. The
+// item requirement keeps the project visible only while you own the rifle.
+static function X2DataTemplate CreateUpgradeRelicMk2Template()
+{
+	local X2TechTemplate Template;
+
+	Template = CreateBuildProjectTemplate('MW_UpgradeRelicMk2', "img:///MachineWarfare_Art.relic_rifle", 14);
+	Template.bRepeatable = false;
+	Template.Requirements.RequiredFacilities.AddItem('MW_TestRange');
+	Template.Requirements.RequiredItems.AddItem('MW_RelicRifle');
+
+	AddCost(Template, 'Supplies', 75);
+	AddCost(Template, 'AlienAlloy', 10);
+	AddCost(Template, 'EleriumDust', 5);
+
+	Template.ResearchCompletedFn = UpgradeRelicMk2;
+
+	return Template;
+}
+
+static function X2DataTemplate CreateUpgradeRelicMk3Template()
+{
+	local X2TechTemplate Template;
+
+	Template = CreateBuildProjectTemplate('MW_UpgradeRelicMk3', "img:///MachineWarfare_Art.relic_rifle", 21);
+	Template.bRepeatable = false;
+	Template.Requirements.RequiredFacilities.AddItem('MW_TestRange');
+	Template.Requirements.RequiredItems.AddItem('MW_RelicRifleMk2');
+
+	AddCost(Template, 'Supplies', 125);
+	AddCost(Template, 'AlienAlloy', 20);
+	AddCost(Template, 'EleriumDust', 10);
+
+	Template.ResearchCompletedFn = UpgradeRelicMk3;
+
+	return Template;
+}
+
+static function UpgradeRelicMk2(XComGameState NewGameState, XComGameState_Tech TechState)
+{
+	ReplaceRelicRifle(NewGameState, 'MW_RelicRifle', 'MW_RelicRifleMk2');
+}
+
+static function UpgradeRelicMk3(XComGameState NewGameState, XComGameState_Tech TechState)
+{
+	ReplaceRelicRifle(NewGameState, 'MW_RelicRifleMk2', 'MW_RelicRifleMk3');
+}
+
+// Swap the owned rifle for its next tier in the HQ inventory.
+static function ReplaceRelicRifle(XComGameState NewGameState, name OldTemplate, name NewTemplate)
+{
+	local XComGameStateHistory History;
+	local XComGameState_HeadquartersXCom XComHQ;
+	local StateObjectReference ItemRef;
+	local XComGameState_Item ItemState;
+	local XComGameState_Item NewItem;
+	local X2ItemTemplate NewItemTemplate;
+
+	History = `XCOMHISTORY;
+	XComHQ = XComGameState_HeadquartersXCom(History.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom'));
+	if (XComHQ == none)
+	{
+		return;
+	}
+
+	NewItemTemplate = class'X2ItemTemplateManager'.static.GetItemTemplateManager().FindItemTemplate(NewTemplate);
+	if (NewItemTemplate == none)
+	{
+		return;
+	}
+
+	foreach XComHQ.Inventory(ItemRef)
+	{
+		ItemState = XComGameState_Item(History.GetGameStateForObjectID(ItemRef.ObjectID));
+		if (ItemState == none || ItemState.GetMyTemplateName() != OldTemplate)
+		{
+			continue;
+		}
+
+		NewItem = NewItemTemplate.CreateInstanceFromTemplate(NewGameState);
+		XComHQ = XComGameState_HeadquartersXCom(NewGameState.ModifyStateObject(class'XComGameState_HeadquartersXCom', XComHQ.ObjectID));
+		XComHQ.RemoveItemFromInventory(NewGameState, ItemRef, 1);
+		XComHQ.PutItemInInventory(NewGameState, NewItem, true);
+		return;
+	}
+}
+
+// --- Salvage Yard: wreck breakdown -----------------------------------------
+static function X2DataTemplate CreateBreakdownWreckTemplate()
+{
+	local X2TechTemplate Template;
+
+	Template = CreateBuildProjectTemplate('MW_BreakdownWreck', "img:///MachineWarfare_Art.facility_salvage_yard", 5);
+	Template.Requirements.RequiredFacilities.AddItem('MW_SalvageYard');
+
+	AddCost(Template, 'Supplies', 20);
+
+	Template.ResearchCompletedFn = BreakdownWreck;
+
+	return Template;
+}
+
+static function BreakdownWreck(XComGameState NewGameState, XComGameState_Tech TechState)
+{
+	local XComGameStateHistory History;
+	local XComGameState_HeadquartersXCom XComHQ;
+
+	History = `XCOMHISTORY;
+	XComHQ = XComGameState_HeadquartersXCom(History.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom'));
+	if (XComHQ == none)
+	{
+		return;
+	}
+
+	XComHQ = XComGameState_HeadquartersXCom(NewGameState.ModifyStateObject(class'XComGameState_HeadquartersXCom', XComHQ.ObjectID));
+	XComHQ.AddResource(NewGameState, 'AlienAlloy', 8);
 }

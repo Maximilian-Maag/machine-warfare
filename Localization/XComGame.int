@@ -288,3 +288,33 @@ BonusText="Engineer bonus"
 BonusEmptyText="No engineer assigned"
 BonusDefaultText="Engineer assigned"
 GhostName="%UNITNAME"
+[MW_RelicRifleMk2 X2WeaponTemplate]
+FriendlyName="Relic Rifle Mk II"
+FriendlyNamePlural="Relic Rifles Mk II"
+BriefSummary="The relic rifle, rebuilt and tuned at the Test Range."
+TacticalText="<Bullet/> Two weapon upgrade slots and an innate +7 aim.\n<Bullet/> Upgraded from the relic rifle."
+
+[MW_RelicRifleMk3 X2WeaponTemplate]
+FriendlyName="Relic Rifle Mk III"
+FriendlyNamePlural="Relic Rifles Mk III"
+BriefSummary="The relic rifle at the top of its tier."
+TacticalText="<Bullet/> Two weapon upgrade slots and an innate +10 aim.\n<Bullet/> Upgraded from the Mk II."
+
+[MW_UpgradeRelicMk2 X2TechTemplate]
+DisplayName="Upgrade Relic Rifle to Mk II"
+Summary="Retune the relic rifle at the Test Range."
+CodeName="Benchwork"
+LongDescription="Shen's notes: the barrel takes more than the standard rifle will. A week on the range and it is a different weapon."
+
+[MW_UpgradeRelicMk3 X2TechTemplate]
+DisplayName="Upgrade Relic Rifle to Mk III"
+Summary="The last step for the relic rifle at the Test Range."
+CodeName="Benchwork II"
+LongDescription="Shen's notes: there is nothing left to give it after this."
+
+[MW_BreakdownWreck X2TechTemplate]
+DisplayName="Break Down Wreck"
+Summary="Strip a wreck for its alloy in the Salvage Yard."
+CodeName="Scrap"
+LongDescription="Every frame we lose leaves something behind. The yard makes sure the squad gets it back."
+
