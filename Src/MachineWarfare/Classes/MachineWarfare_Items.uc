@@ -10,6 +10,14 @@ static function array<X2DataTemplate> CreateTemplates()
 	Items.AddItem(CreatePlating());
 	Items.AddItem(CreateTargetingModule());
 	Items.AddItem(CreateSensorArray());
+	Items.AddItem(CreateJumpJets());
+	Items.AddItem(CreateHoverConversion());
+	Items.AddItem(CreateSignalJammer());
+	Items.AddItem(CreateShieldProjector());
+	Items.AddItem(CreatePileBunker());
+	Items.AddItem(CreateRepairRig());
+	Items.AddItem(CreateOverdriveCore());
+	Items.AddItem(CreateTrojanSuite());
 
 	return Items;
 }
@@ -105,6 +113,111 @@ static function X2DataTemplate CreateSensorArray()
 	Template.Requirements.RequiredTechs.AddItem('MW_SensorArray');
 
 	AddCost(Template, 'AlienAlloy', 3);
+
+	return Template;
+}
+
+// The rest of the module list from MODULES.md. Each is a utility-slot module
+// behind its own Proving Ground project. Where a vanilla ability exists for
+// the effect it is granted directly; the others are costed and buildable but
+// their gameplay hook is still to come.
+static function X2DataTemplate CreateJumpJets()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_JumpJets', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template.Requirements.RequiredTechs.AddItem('MW_JumpJets');
+	AddCost(Template, 'AlienAlloy', 3);
+	AddCost(Template, 'EleriumDust', 3);
+
+	return Template;
+}
+
+static function X2DataTemplate CreateHoverConversion()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_HoverConversion', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template.Requirements.RequiredTechs.AddItem('MW_HoverConversion');
+	AddCost(Template, 'AlienAlloy', 5);
+	AddCost(Template, 'EleriumDust', 5);
+
+	return Template;
+}
+
+static function X2DataTemplate CreateSignalJammer()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_SignalJammer', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Advent_Officer");
+	Template.Requirements.RequiredTechs.AddItem('MW_SignalJammer');
+	AddCost(Template, 'AlienAlloy', 3);
+	AddCost(Template, 'EleriumDust', 5);
+
+	return Template;
+}
+
+static function X2DataTemplate CreateShieldProjector()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_ShieldProjector', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template.Requirements.RequiredTechs.AddItem('MW_ShieldProjector');
+	AddCost(Template, 'AlienAlloy', 6);
+	AddCost(Template, 'EleriumDust', 8);
+
+	return Template;
+}
+
+// Melee arm; reuses the vanilla SPARK Strike ability.
+static function X2DataTemplate CreatePileBunker()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_PileBunker', "img:///UILibrary_PerkIcons.UIPerk_strike");
+	Template.Abilities.AddItem('Strike');
+	Template.Requirements.RequiredTechs.AddItem('MW_PileBunker');
+	AddCost(Template, 'AlienAlloy', 6);
+
+	return Template;
+}
+
+// Field repair; reuses the vanilla SPARK Repair ability.
+static function X2DataTemplate CreateRepairRig()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_RepairRig', "img:///UILibrary_PerkIcons.UIPerk_repair");
+	Template.Abilities.AddItem('Repair');
+	Template.Requirements.RequiredTechs.AddItem('MW_RepairRig');
+	AddCost(Template, 'AlienAlloy', 4);
+
+	return Template;
+}
+
+// Extra action while powered; reuses the vanilla SPARK Overdrive ability.
+static function X2DataTemplate CreateOverdriveCore()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_OverdriveCore', "img:///UILibrary_PerkIcons.UIPerk_overdrive");
+	Template.Abilities.AddItem('Overdrive');
+	Template.Requirements.RequiredTechs.AddItem('MW_OverdriveCore');
+	AddCost(Template, 'EleriumDust', 10);
+
+	return Template;
+}
+
+// Disguise suite. The Trojan rules (per-pod disguise, scanner counter) are
+// not implemented yet; the module exists so the slot and cost are real.
+static function X2DataTemplate CreateTrojanSuite()
+{
+	local X2EquipmentTemplate Template;
+
+	Template = NewModuleTemplate('MW_TrojanSuite', "img:///UILibrary_PerkIcons.UIPerk_shadow");
+	Template.Requirements.RequiredTechs.AddItem('MW_TrojanSuite');
+	AddCost(Template, 'AlienAlloy', 4);
+	AddCost(Template, 'EleriumDust', 4);
 
 	return Template;
 }

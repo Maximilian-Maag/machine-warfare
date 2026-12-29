@@ -12,6 +12,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(TargetingModuleBonusAbility());
 	Templates.AddItem(SensorArrayBonusAbility());
 	Templates.AddItem(HeavyFrameBonusAbility());
+	Templates.AddItem(CamoStealthBonusAbility());
 
 	return Templates;
 }
@@ -130,6 +131,36 @@ static function X2AbilityTemplate HeavyFrameBonusAbility()
 	Effect.AddPersistentStatChange(eStat_ArmorChance, 100);
 	Effect.AddPersistentStatChange(eStat_ArmorMitigation, 2);
 	Template.AddTargetEffect(Effect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}
+
+// The camo frame's built-in stealth: the vanilla Shadow (Reaper) stealth
+// effect as a passive, so the frame stays concealed until it breaks
+// concealment itself.
+static function X2AbilityTemplate CamoStealthBonusAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_Shadow StealthEffect;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_CamoStealthBonus');
+	Template.IconImage = "img:///UILibrary_XPACK_Common.PerkIcons.UIPerk_shadow";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+	Template.bDisplayInUITacticalText = false;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	StealthEffect = new class'X2Effect_Shadow';
+	StealthEffect.BuildPersistentEffect(1, true, true, false, eGameRule_PlayerTurnEnd);
+	StealthEffect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	StealthEffect.bRemoveWhenTargetConcealmentBroken = true;
+	Template.AddTargetEffect(StealthEffect);
 
 	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
 

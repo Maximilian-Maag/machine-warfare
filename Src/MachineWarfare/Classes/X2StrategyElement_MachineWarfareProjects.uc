@@ -13,6 +13,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Techs.AddItem(CreateBuildDroneTemplate());
 	Techs.AddItem(CreateBuildMECTemplate());
 	Techs.AddItem(CreateBuildHeavyTemplate());
+	Techs.AddItem(CreateBuildCamoTemplate());
 
 	return Techs;
 }
@@ -63,6 +64,21 @@ static function X2DataTemplate CreateBuildHeavyTemplate()
 	return Template;
 }
 
+static function X2DataTemplate CreateBuildCamoTemplate()
+{
+	local X2TechTemplate Template;
+
+	Template = CreateBuildProjectTemplate('MW_BuildCamo', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit", 14);
+
+	AddCost(Template, 'Supplies', 50);
+	AddCost(Template, 'AlienAlloy', 10);
+
+	Template.ResearchCompletedFn = BuildCamo;
+	SetAutopsyRequirement(Template, 'AutopsySpectre');
+
+	return Template;
+}
+
 static function X2TechTemplate CreateBuildProjectTemplate(name TemplateName, string Image, int Days)
 {
 	local X2TechTemplate Template;
@@ -106,6 +122,11 @@ static function BuildMEC(XComGameState NewGameState, XComGameState_Tech TechStat
 static function BuildHeavy(XComGameState NewGameState, XComGameState_Tech TechState)
 {
 	CreateFrameSoldier(NewGameState, 'MW_HeavySoldier');
+}
+
+static function BuildCamo(XComGameState NewGameState, XComGameState_Tech TechState)
+{
+	CreateFrameSoldier(NewGameState, 'MW_CamoSoldier');
 }
 
 // Same shape as the vanilla BuildSpark completion: new unit from the

@@ -1,53 +1,97 @@
 class MW_ManipulatorGuard extends Object;
 
-// Guard 3 of DESIGN.md's manipulator safety net: never let the player walk
-// into a story mission without a manipulator carrier in the squad. Listens to
-// the squad-select screen opening and to the mission launch confirmation, and
-// shows a plain text popup when the squad has no unit that can do the
-// human interactions.
-// Idempotent: the event manager is reset around mission transitions, so the
-// registration is re-asserted from every strategy-layer hook. The listener
-// instance is kept on the MW_GuardAnchor template object.
+// Guards 2 and 3 of DESIGN.md's manipulator safety net.
+//
+//  3. Squad warning: when the deployment screen opens, or the mission is
+//     confirmed, with a squad that has no unit able to do the campaign's
+//     human interactions, show a plain text popup.
+//  2. Recoverable part: when the Gremlin dies, the manipulator comes off the
+//     wreck as a Third Arm item, so the capability survives the frame.
+//
+// Both handlers are static delegates (the vanilla DLC_3 achievement tracker
+// registers static delegates the same way); the listener's source object is
+// the MW_GuardAnchor template, which lives for the whole process.
 static function EnsureRegistered()
 {
-	local MW_GuardAnchor Anchor;
-	local MW_ManipulatorGuard Guard;
-	local Object GuardObj;
+	local Object SourceObj;
 
-	Anchor = MW_GuardAnchor(class'X2StrategyElementTemplateManager'.static.GetStrategyElementTemplateManager().FindStrategyElementTemplate('MW_GuardAnchor'));
-	if (Anchor == none)
+	SourceObj = class'X2StrategyElementTemplateManager'.static.GetStrategyElementTemplateManager().FindStrategyElementTemplate('MW_GuardAnchor');
+	if (SourceObj == none)
 	{
 		`LOG("Machine Warfare: guard anchor template missing");
 		return;
 	}
 
-	if (Anchor.GuardInstance == none)
+	if (!`XEVENTMGR.IsRegistered(SourceObj, 'EnterSquadSelect', ELD_OnStateSubmitted, class'MW_ManipulatorGuard'.static.OnEnterSquadSelect))
 	{
-		Anchor.GuardInstance = new class'MW_ManipulatorGuard';
-	}
-	Guard = Anchor.GuardInstance;
-	GuardObj = Guard;
-
-	if (!`XEVENTMGR.IsRegistered(GuardObj, 'EnterSquadSelect', ELD_OnStateSubmitted, Guard.OnEnterSquadSelect))
-	{
-		`XEVENTMGR.RegisterForEvent(GuardObj, 'EnterSquadSelect', Guard.OnEnterSquadSelect, ELD_OnStateSubmitted);
+		`XEVENTMGR.RegisterForEvent(SourceObj, 'EnterSquadSelect', class'MW_ManipulatorGuard'.static.OnEnterSquadSelect, ELD_OnStateSubmitted, 50, , true);
 	}
 
-	if (!`XEVENTMGR.IsRegistered(GuardObj, 'LaunchMissionSelected', ELD_OnStateSubmitted, Guard.OnLaunchMissionSelected))
+	if (!`XEVENTMGR.IsRegistered(SourceObj, 'LaunchMissionSelected', ELD_OnStateSubmitted, class'MW_ManipulatorGuard'.static.OnLaunchMissionSelected))
 	{
-		`XEVENTMGR.RegisterForEvent(GuardObj, 'LaunchMissionSelected', Guard.OnLaunchMissionSelected, ELD_OnStateSubmitted);
+		`XEVENTMGR.RegisterForEvent(SourceObj, 'LaunchMissionSelected', class'MW_ManipulatorGuard'.static.OnLaunchMissionSelected, ELD_OnStateSubmitted, 50, , true);
+	}
+
+	if (!`XEVENTMGR.IsRegistered(SourceObj, 'UnitDied', ELD_OnStateSubmitted, class'MW_ManipulatorGuard'.static.OnUnitDied))
+	{
+		`XEVENTMGR.RegisterForEvent(SourceObj, 'UnitDied', class'MW_ManipulatorGuard'.static.OnUnitDied, ELD_OnStateSubmitted, 50, , true);
 	}
 }
 
-function EventListenerReturn OnEnterSquadSelect(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
+static function EventListenerReturn OnEnterSquadSelect(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
 {
 	WarnIfNoManipulator();
 	return ELR_NoInterrupt;
 }
 
-function EventListenerReturn OnLaunchMissionSelected(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
+static function EventListenerReturn OnLaunchMissionSelected(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
 {
 	WarnIfNoManipulator();
+	return ELR_NoInterrupt;
+}
+
+// Guard 2: the Gremlin dies, the manipulator is recovered as a Third Arm.
+static function EventListenerReturn OnUnitDied(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
+{
+	local XComGameState_Unit UnitState;
+	local XComGameStateHistory History;
+	local XComGameState_HeadquartersXCom XComHQ;
+	local XComGameState NewGameState;
+	local XComGameState_Item ItemState;
+	local X2ItemTemplate ItemTemplate;
+
+	if (GameState != none && GameState.GetContext() != none && GameState.GetContext().InterruptionStatus == eInterruptionStatus_Interrupt)
+	{
+		return ELR_NoInterrupt;
+	}
+
+	UnitState = XComGameState_Unit(EventData);
+	if (UnitState == none || UnitState.GetMyTemplateName() != 'MW_GremlinSoldier')
+	{
+		return ELR_NoInterrupt;
+	}
+
+	History = `XCOMHISTORY;
+	XComHQ = XComGameState_HeadquartersXCom(History.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom'));
+	if (XComHQ == none)
+	{
+		return ELR_NoInterrupt;
+	}
+
+	ItemTemplate = class'X2ItemTemplateManager'.static.GetItemTemplateManager().FindItemTemplate('MW_ThirdArm');
+	if (ItemTemplate == none)
+	{
+		return ELR_NoInterrupt;
+	}
+
+	NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Manipulator recovered from Gremlin wreck");
+	XComHQ = XComGameState_HeadquartersXCom(NewGameState.ModifyStateObject(class'XComGameState_HeadquartersXCom', XComHQ.ObjectID));
+	ItemState = ItemTemplate.CreateInstanceFromTemplate(NewGameState);
+	XComHQ.PutItemInInventory(NewGameState, ItemState, true);
+	`XCOMGAME.GameRuleset.SubmitGameState(NewGameState);
+
+	`LOG("Machine Warfare: Gremlin down, manipulator recovered as a Third Arm");
+
 	return ELR_NoInterrupt;
 }
 
@@ -103,7 +147,7 @@ static function bool SquadIsEmpty(XComGameState_HeadquartersXCom XComHQ)
 	return true;
 }
 
-function WarnIfNoManipulator()
+static function WarnIfNoManipulator()
 {
 	local XComGameStateHistory History;
 	local XComGameState_HeadquartersXCom XComHQ;

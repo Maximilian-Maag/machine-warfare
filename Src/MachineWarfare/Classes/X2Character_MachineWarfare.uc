@@ -9,6 +9,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(CreateDroneSoldier());
 	Templates.AddItem(CreateMECSoldier());
 	Templates.AddItem(CreateHeavySoldier());
+	Templates.AddItem(CreateCamoSoldier());
 
 	return Templates;
 }
@@ -225,6 +226,40 @@ static function X2CharacterTemplate CreateHeavySoldier()
 	CharTemplate.DefaultSoldierClass = 'MW_Heavy';
 
 	CharTemplate.Abilities.AddItem('MW_HeavyFrameBonus');
+
+	return CharTemplate;
+}
+
+// Camo frame: light protection, three slots, and a built-in stealth effect
+// (MW_CamoStealthBonus). Walking, can use cover. Not in the tier-1 starting
+// pool.
+static function X2CharacterTemplate CreateCamoSoldier()
+{
+	local X2CharacterTemplate CharTemplate;
+
+	CharTemplate = CreateMachineTemplate('MW_CamoSoldier');
+
+	SetWalkerTraversal(CharTemplate);
+	CharTemplate.bCanTakeCover = true;
+
+	CharTemplate.CharacterBaseStats[eStat_HP] = 4;
+	CharTemplate.CharacterBaseStats[eStat_Offense] = 65;
+	CharTemplate.CharacterBaseStats[eStat_Defense] = 0;
+	CharTemplate.CharacterBaseStats[eStat_Mobility] = 12;
+	CharTemplate.CharacterBaseStats[eStat_SightRadius] = 27;
+	CharTemplate.CharacterBaseStats[eStat_Will] = 40;
+	CharTemplate.CharacterBaseStats[eStat_FlightFuel] = 0;
+	CharTemplate.CharacterBaseStats[eStat_UtilityItems] = 3;
+	CharTemplate.CharacterBaseStats[eStat_AlertLevel] = 2;
+	CharTemplate.CharacterBaseStats[eStat_Hacking] = 5;
+	CharTemplate.CharacterBaseStats[eStat_DetectionRadius] = 9;
+
+	CharTemplate.strPawnArchetypes.AddItem("GameUnit_AdvMEC_M2.ARC_GameUnit_AdvMEC_M2");
+
+	CharTemplate.DefaultLoadout = 'SquaddieMWCamo';
+	CharTemplate.DefaultSoldierClass = 'MW_Camo';
+
+	CharTemplate.Abilities.AddItem('MW_CamoStealthBonus');
 
 	return CharTemplate;
 }

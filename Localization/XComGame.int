@@ -115,3 +115,116 @@ DisplayName="Assemble Heavy Frame"
 Summary="A Sectopod's armour and power plant, rebuilt as a heavy frame. No sockets; it carries its protection itself."
 CodeName="Anvil"
 LongDescription="Shen's notes: the Sectopod is a wall that walks. Rebuilt for a soldier it will not carry modules - there is nowhere to fit them - but nothing in the field shrugs off fire like it does."
+
+[MW_JumpJets X2EquipmentTemplate]
+FriendlyName="Jump Jets"
+FriendlyNamePlural="Jump Jets"
+BriefSummary="A thruster pack. A walking frame reaches high ground without a ladder."
+TacticalText="<Bullet/> Vertical mobility module.\n<Bullet/> Occupies one module slot."
+
+[MW_HoverConversion X2EquipmentTemplate]
+FriendlyName="Hover Conversion"
+FriendlyNamePlural="Hover Conversions"
+BriefSummary="Turns a driving frame into a hover frame: no ramps, no rough terrain."
+TacticalText="<Bullet/> Converts a driving frame to hover.\n<Bullet/> Occupies one module slot."
+
+[MW_SignalJammer X2EquipmentTemplate]
+FriendlyName="Signal Jammer"
+FriendlyNamePlural="Signal Jammers"
+BriefSummary="Once per mission, a scanner's verification takes one turn longer."
+TacticalText="<Bullet/> One scan delay per mission.\n<Bullet/> Occupies one module slot."
+
+[MW_ShieldProjector X2EquipmentTemplate]
+FriendlyName="Shield Projector"
+FriendlyNamePlural="Shield Projectors"
+BriefSummary="Emits cover for the machines standing next to the carrier."
+TacticalText="<Bullet/> Half cover for adjacent machines.\n<Bullet/> Occupies one module slot."
+
+[MW_PileBunker X2EquipmentTemplate]
+FriendlyName="Pile Bunker"
+FriendlyNamePlural="Pile Bunkers"
+BriefSummary="A melee arm. Heavy damage and shred, straight ahead, no gun needed."
+TacticalText="<Bullet/> Melee attack that shreds armour.\n<Bullet/> Occupies one module slot."
+
+[MW_RepairRig X2EquipmentTemplate]
+FriendlyName="Repair Rig"
+FriendlyNamePlural="Repair Rigs"
+BriefSummary="Tools for patching armour and clearing acid and fire off adjacent machines."
+TacticalText="<Bullet/> Field repairs for machines.\n<Bullet/> Occupies one module slot."
+
+[MW_OverdriveCore X2EquipmentTemplate]
+FriendlyName="Overdrive Core"
+FriendlyNamePlural="Overdrive Cores"
+BriefSummary="One extra action per turn while the core has power to give."
+TacticalText="<Bullet/> Extra action, drains power.\n<Bullet/> Occupies two module slots."
+
+[MW_TrojanSuite X2EquipmentTemplate]
+FriendlyName="Trojan Suite"
+FriendlyNamePlural="Trojan Suites"
+BriefSummary="Makes a rebuilt frame read as one of the enemy, until a scanner checks it."
+TacticalText="<Bullet/> Disguise against matching enemy pods.\n<Bullet/> Occupies one module slot."
+
+[MW_JumpJets X2TechTemplate]
+DisplayName="Jump Jets"
+Summary="A thruster harness off an Archon, cut down to fit a frame."
+CodeName="Hop"
+LongDescription="Shen's notes: a walking frame does not need a ladder if it never touches the ladder. One thruster pack in a spare socket turns a climb into a hop."
+
+[MW_HoverConversion X2TechTemplate]
+DisplayName="Hover Conversion"
+Summary="A one-way refit that turns a driving frame into a slow flyer."
+CodeName="Float"
+LongDescription="Shen's notes: the driving frames were built for roads. A hover skirt replaces the wheels and they stop caring about roads, ramps and rubble altogether."
+
+[MW_SignalJammer X2TechTemplate]
+DisplayName="Signal Jammer"
+Summary="A transmitter that jams an enemy scan for one turn."
+CodeName="Hush"
+LongDescription="Shen's notes: the enemy checks what it sees with a signal handshake. A good jammer makes that handshake take a turn longer than the scanner can afford."
+
+[MW_ShieldProjector X2TechTemplate]
+DisplayName="Shield Projector"
+Summary="A narrow emitter that throws cover for adjacent machines."
+CodeName="Wall"
+LongDescription="Shen's notes: it is not a suit shield and it does not stop a round aimed at its carrier. It throws a thin field for the machines standing next to them."
+
+[MW_PileBunker X2TechTemplate]
+DisplayName="Pile Bunker"
+Summary="A piston-driven melee arm. Short reach, heavy hit, shreds armour."
+CodeName="Ram"
+LongDescription="Shen's notes: machines are good shots and poor brawlers. A pile bunker fixes the second half of that sentence at close range."
+
+[MW_RepairRig X2TechTemplate]
+DisplayName="Repair Rig"
+Summary="A tool harness for patching adjacent machines in the field."
+CodeName="Patch"
+LongDescription="Shen's notes: there is no medic on this Avenger. A repair rig is what a medic looks like when the patient is made of alloy."
+
+[MW_OverdriveCore X2TechTemplate]
+DisplayName="Overdrive Core"
+Summary="An elerium core wired to push a frame past its normal action budget."
+CodeName="Surge"
+LongDescription="Shen's notes: the core is cheap; the power draw is the price. It buys one extra action and costs the frame's power for the rest of the fight."
+
+[MW_TrojanSuite X2TechTemplate]
+DisplayName="Trojan Suite"
+Summary="The disguise package: a rebuilt frame that reads as an enemy machine until checked."
+CodeName="Loan"
+LongDescription="Shen's notes: the enemy trusts its own machines more than ours. This package borrows that trust for as long as nobody scans it."
+
+[MW_Camo X2SoldierClassTemplate]
+DisplayName="Camo"
+ClassSummary="A stealth frame: three module slots and a built-in concealment field."
+
+[MW_CamoSoldier X2CharacterTemplate]
+strCharacterName="Camo"
+
+[MW_CamoStealthBonus X2AbilityTemplate]
+LocFriendlyName="Camo Frame"
+LocLongDescription="Built-in stealth field; stays concealed until it breaks concealment."
+
+[MW_BuildCamo X2TechTemplate]
+DisplayName="Assemble Camo Frame"
+Summary="A Spectre's phase field and chassis, rebuilt into a stealth frame."
+CodeName="Ghost"
+LongDescription="Shen's notes: a Spectre is hard to see because its shell does half the hiding. Put that shell on a frame of ours and the same trick works for us."

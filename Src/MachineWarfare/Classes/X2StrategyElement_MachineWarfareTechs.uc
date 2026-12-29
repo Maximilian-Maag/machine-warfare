@@ -17,6 +17,14 @@ static function array<X2DataTemplate> CreateTemplates()
 	Techs.AddItem(CreateModuleTechTemplate('MW_Plating', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Nanofiber_Materials", 3));
 	Techs.AddItem(CreateModuleTechTemplate('MW_TargetingModule', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Modular_Weapons", 3));
 	Techs.AddItem(CreateModuleTechTemplate('MW_SensorArray', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Advent_Officer", 3));
+	Techs.AddItem(CreateModuleTechTemplate('MW_JumpJets', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit", 3, 3));
+	Techs.AddItem(CreateModuleTechTemplate('MW_HoverConversion', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit", 5, 5));
+	Techs.AddItem(CreateModuleTechTemplate('MW_SignalJammer', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Advent_Officer", 3, 5));
+	Techs.AddItem(CreateModuleTechTemplate('MW_ShieldProjector', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit", 6, 8));
+	Techs.AddItem(CreateModuleTechTemplate('MW_PileBunker', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Modular_Weapons", 6));
+	Techs.AddItem(CreateModuleTechTemplate('MW_RepairRig', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Nanofiber_Materials", 4));
+	Techs.AddItem(CreateModuleTechTemplate('MW_OverdriveCore', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Elerium", 0, 10));
+	Techs.AddItem(CreateModuleTechTemplate('MW_TrojanSuite', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Advent_Officer", 4, 4));
 
 	return Techs;
 }
@@ -24,7 +32,7 @@ static function array<X2DataTemplate> CreateTemplates()
 // One Proving Ground project per module: a week of staff time and a little
 // alloy. Deliberately cheap and ungated so the Gremlin's death never locks the
 // campaign (see DESIGN.md, "Manipulator").
-static function X2DataTemplate CreateModuleTechTemplate(name TemplateName, string Image, int AlloyCost)
+static function X2DataTemplate CreateModuleTechTemplate(name TemplateName, string Image, int AlloyCost, optional int EleriumCost = 0)
 {
 	local X2TechTemplate Template;
 	local ArtifactCost Resources;
@@ -36,9 +44,19 @@ static function X2DataTemplate CreateModuleTechTemplate(name TemplateName, strin
 	Template.strImage = Image;
 	Template.bProvingGround = true;
 
-	Resources.ItemTemplateName = 'AlienAlloy';
-	Resources.Quantity = AlloyCost;
-	Template.Cost.ResourceCosts.AddItem(Resources);
+	if (AlloyCost > 0)
+	{
+		Resources.ItemTemplateName = 'AlienAlloy';
+		Resources.Quantity = AlloyCost;
+		Template.Cost.ResourceCosts.AddItem(Resources);
+	}
+
+	if (EleriumCost > 0)
+	{
+		Resources.ItemTemplateName = 'EleriumDust';
+		Resources.Quantity = EleriumCost;
+		Template.Cost.ResourceCosts.AddItem(Resources);
+	}
 
 	return Template;
 }
