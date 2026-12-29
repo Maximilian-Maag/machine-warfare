@@ -11,6 +11,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(PlatingBonusAbility());
 	Templates.AddItem(TargetingModuleBonusAbility());
 	Templates.AddItem(SensorArrayBonusAbility());
+	Templates.AddItem(HeavyFrameBonusAbility());
 
 	return Templates;
 }
@@ -94,6 +95,40 @@ static function X2AbilityTemplate SensorArrayBonusAbility()
 	Effect.BuildPersistentEffect(1, true, false, false);
 	Effect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
 	Effect.AddPersistentStatChange(eStat_SightRadius, 2);
+	Template.AddTargetEffect(Effect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}
+
+// The heavy frame's built-in protection: maximum armour and intrinsic cover
+// against every attack. Intrinsic cover is a flat defence bonus (full cover
+// is +40 in XCOM 2), so it reads the same as standing in full cover, from any
+// angle. The rear-arc halving from DESIGN.md needs a shot-time hook and is
+// not modelled here yet.
+static function X2AbilityTemplate HeavyFrameBonusAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_PersistentStatChange Effect;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_HeavyFrameBonus');
+	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_platedarmor";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+	Template.bDisplayInUITacticalText = false;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	Effect = new class'X2Effect_PersistentStatChange';
+	Effect.BuildPersistentEffect(1, true, false, false);
+	Effect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	Effect.AddPersistentStatChange(eStat_Defense, 40);
+	Effect.AddPersistentStatChange(eStat_ArmorChance, 100);
+	Effect.AddPersistentStatChange(eStat_ArmorMitigation, 2);
 	Template.AddTargetEffect(Effect);
 
 	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;

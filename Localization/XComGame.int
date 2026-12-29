@@ -86,3 +86,14 @@ strCharacterName="Drone"
 
 [MW_MECSoldier X2CharacterTemplate]
 strCharacterName="MEC"
+
+[MW_Heavy X2SoldierClassTemplate]
+DisplayName="Heavy"
+ClassSummary="A zero-slot frame: maximum armour and intrinsic cover, no modules."
+
+[MW_HeavySoldier X2CharacterTemplate]
+strCharacterName="Heavy"
+
+[MW_HeavyFrameBonus X2AbilityTemplate]
+LocFriendlyName="Heavy Frame"
+LocLongDescription="Intrinsic cover and maximum armour built into the frame."

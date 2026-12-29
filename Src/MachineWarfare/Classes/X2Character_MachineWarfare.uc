@@ -8,6 +8,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(CreateGremlinSoldier());
 	Templates.AddItem(CreateDroneSoldier());
 	Templates.AddItem(CreateMECSoldier());
+	Templates.AddItem(CreateHeavySoldier());
 
 	return Templates;
 }
@@ -189,6 +190,41 @@ static function X2CharacterTemplate CreateMECSoldier()
 
 	CharTemplate.DefaultLoadout = 'SquaddieMWMEC';
 	CharTemplate.DefaultSoldierClass = 'MW_MEC';
+
+	return CharTemplate;
+}
+
+// Heavy frame: no module slots, maximum armour and intrinsic cover from the
+// built-in MW_HeavyFrameBonus ability (defence +40, armour +2). Walking, and
+// it can still use terrain cover on top. Not part of the tier-1 starting
+// pool: heavy frames come from salvage.
+static function X2CharacterTemplate CreateHeavySoldier()
+{
+	local X2CharacterTemplate CharTemplate;
+
+	CharTemplate = CreateMachineTemplate('MW_HeavySoldier');
+
+	SetWalkerTraversal(CharTemplate);
+	CharTemplate.bCanTakeCover = true;
+
+	CharTemplate.CharacterBaseStats[eStat_HP] = 10;
+	CharTemplate.CharacterBaseStats[eStat_Offense] = 65;
+	CharTemplate.CharacterBaseStats[eStat_Defense] = 0;
+	CharTemplate.CharacterBaseStats[eStat_Mobility] = 8;
+	CharTemplate.CharacterBaseStats[eStat_SightRadius] = 24;
+	CharTemplate.CharacterBaseStats[eStat_Will] = 45;
+	CharTemplate.CharacterBaseStats[eStat_FlightFuel] = 0;
+	CharTemplate.CharacterBaseStats[eStat_UtilityItems] = 0;
+	CharTemplate.CharacterBaseStats[eStat_AlertLevel] = 2;
+	CharTemplate.CharacterBaseStats[eStat_Hacking] = 5;
+	CharTemplate.CharacterBaseStats[eStat_DetectionRadius] = 9;
+
+	CharTemplate.strPawnArchetypes.AddItem("GameUnit_AdvMEC_M3.ARC_GameUnit_AdvMEC_M3");
+
+	CharTemplate.DefaultLoadout = 'SquaddieMWHeavy';
+	CharTemplate.DefaultSoldierClass = 'MW_Heavy';
+
+	CharTemplate.Abilities.AddItem('MW_HeavyFrameBonus');
 
 	return CharTemplate;
 }
