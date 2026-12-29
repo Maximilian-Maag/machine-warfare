@@ -12,7 +12,7 @@ GAME_ROOT ?= $(HOME)/Games/Steam/steamapps/common/XCOM 2/XCom2-WarOfTheChosen/XC
 MODS_DIR  ?= $(GAME_ROOT)/Mods
 MOD_OPTIONS ?= $(GAME_ROOT)/Config/DefaultModOptions.ini
 
-MOD_FILES := $(MOD).XComMod Config Localization Src
+MOD_FILES := $(MOD).XComMod Config Content Localization Src
 
 # --- Windows SDK, run through Proton -----------------------------------------
 # The SDK's script compiler (UnrealEd make commandlet) is a Windows binary, so
@@ -24,7 +24,7 @@ PROTON    ?= $(HOME)/Games/Steam/steamapps/common/Proton 9.0 (Beta)/proton
 PROTON_DATA ?= $(HOME)/.steam/steam/steamapps/compatdata/602410
 PROTON_CLIENT ?= $(HOME)/Games/Steam
 
-.PHONY: check package install build clean
+.PHONY: check art package install build clean
 
 # Sanity checks that do not need the Windows SDK.
 check:
@@ -73,7 +73,15 @@ build: check
 	@cp "$(SDK_DIR)/XComGame/Script/$(MOD).u" $(BUILD)/$(MOD).u
 	@echo "built $(BUILD)/$(MOD).u"
 
-package: check
+# Icons: build Content/$(MOD)_Art.upk from the template texture in the SDK
+# (tools/make_art_upk.py) with pillow+numpy from uv.
+art:
+	@uv run --python 3.12 --with pillow --with numpy python tools/make_art_upk.py
+	@mkdir -p Content
+	@cp Art/$(MOD)_Art.upk Content/$(MOD)_Art.upk
+	@echo "built Content/$(MOD)_Art.upk"
+
+package: check art
 	@rm -rf $(DIST) && mkdir -p $(DIST)/$(MOD)
 	@cp -r $(MOD_FILES) $(DIST)/$(MOD)/
 	@if [ -f $(BUILD)/$(MOD).u ]; then mkdir -p $(DIST)/$(MOD)/Script && cp $(BUILD)/$(MOD).u $(DIST)/$(MOD)/Script/; fi

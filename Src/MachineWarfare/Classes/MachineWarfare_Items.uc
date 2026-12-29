@@ -57,7 +57,7 @@ static function X2DataTemplate CreateThirdArm()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_ThirdArm', "img:///UILibrary_PerkIcons.UIPerk_interact");
+	Template = NewModuleTemplate('MW_ThirdArm', "img:///MachineWarfare_Art.module_third_arm");
 
 	// Vanilla grants these on the soldier character template
 	// (X2Character_DefaultCharacters). The item re-grants them per frame.
@@ -78,7 +78,7 @@ static function X2DataTemplate CreatePlating()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_Plating', "img:///UILibrary_PerkIcons.UIPerk_item_nanofibervest");
+	Template = NewModuleTemplate('MW_Plating', "img:///MachineWarfare_Art.module_plating");
 
 	Template.Abilities.AddItem('MW_PlatingBonus');
 	Template.Requirements.RequiredTechs.AddItem('MW_Plating');
@@ -93,7 +93,7 @@ static function X2DataTemplate CreateTargetingModule()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_TargetingModule', "img:///UILibrary_PerkIcons.UIPerk_deadeye");
+	Template = NewModuleTemplate('MW_TargetingModule', "img:///MachineWarfare_Art.module_targeting_module");
 
 	Template.Abilities.AddItem('MW_TargetingModuleBonus');
 	Template.Requirements.RequiredTechs.AddItem('MW_TargetingModule');
@@ -108,7 +108,7 @@ static function X2DataTemplate CreateSensorArray()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_SensorArray', "img:///UILibrary_PerkIcons.UIPerk_scanning");
+	Template = NewModuleTemplate('MW_SensorArray', "img:///MachineWarfare_Art.module_sensor_array");
 
 	Template.Abilities.AddItem('MW_SensorArrayBonus');
 	Template.Requirements.RequiredTechs.AddItem('MW_SensorArray');
@@ -126,7 +126,7 @@ static function X2DataTemplate CreateJumpJets()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_JumpJets', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template = NewModuleTemplate('MW_JumpJets', "img:///MachineWarfare_Art.module_jump_jets");
 	Template.Abilities.AddItem('IcarusJump');
 	Template.Requirements.RequiredTechs.AddItem('MW_JumpJets');
 	AddCost(Template, 'AlienAlloy', 3);
@@ -139,7 +139,7 @@ static function X2DataTemplate CreateHoverConversion()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_HoverConversion', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template = NewModuleTemplate('MW_HoverConversion', "img:///MachineWarfare_Art.module_hover_conversion");
 	Template.Requirements.RequiredTechs.AddItem('MW_HoverConversion');
 	AddCost(Template, 'AlienAlloy', 5);
 	AddCost(Template, 'EleriumDust', 5);
@@ -151,7 +151,7 @@ static function X2DataTemplate CreateSignalJammer()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_SignalJammer', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Advent_Officer");
+	Template = NewModuleTemplate('MW_SignalJammer', "img:///MachineWarfare_Art.module_signal_jammer");
 	Template.Requirements.RequiredTechs.AddItem('MW_SignalJammer');
 	AddCost(Template, 'AlienAlloy', 3);
 	AddCost(Template, 'EleriumDust', 5);
@@ -163,7 +163,7 @@ static function X2DataTemplate CreateShieldProjector()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_ShieldProjector', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit");
+	Template = NewModuleTemplate('MW_ShieldProjector', "img:///MachineWarfare_Art.module_shield_projector");
 	Template.Abilities.AddItem('EnergyShield');
 	Template.Requirements.RequiredTechs.AddItem('MW_ShieldProjector');
 	AddCost(Template, 'AlienAlloy', 6);
@@ -177,7 +177,7 @@ static function X2DataTemplate CreatePileBunker()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_PileBunker', "img:///UILibrary_PerkIcons.UIPerk_strike");
+	Template = NewModuleTemplate('MW_PileBunker', "img:///MachineWarfare_Art.module_pile_bunker");
 	Template.Abilities.AddItem('Strike');
 	Template.Requirements.RequiredTechs.AddItem('MW_PileBunker');
 	AddCost(Template, 'AlienAlloy', 6);
@@ -190,7 +190,7 @@ static function X2DataTemplate CreateRepairRig()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_RepairRig', "img:///UILibrary_PerkIcons.UIPerk_repair");
+	Template = NewModuleTemplate('MW_RepairRig', "img:///MachineWarfare_Art.module_repair_rig");
 	Template.Abilities.AddItem('Repair');
 	Template.Requirements.RequiredTechs.AddItem('MW_RepairRig');
 	AddCost(Template, 'AlienAlloy', 4);
@@ -203,7 +203,7 @@ static function X2DataTemplate CreateOverdriveCore()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_OverdriveCore', "img:///UILibrary_PerkIcons.UIPerk_overdrive");
+	Template = NewModuleTemplate('MW_OverdriveCore', "img:///MachineWarfare_Art.module_overdrive_core");
 	Template.Abilities.AddItem('Overdrive');
 	Template.Requirements.RequiredTechs.AddItem('MW_OverdriveCore');
 	AddCost(Template, 'EleriumDust', 10);
@@ -217,7 +217,7 @@ static function X2DataTemplate CreateTrojanSuite()
 {
 	local X2EquipmentTemplate Template;
 
-	Template = NewModuleTemplate('MW_TrojanSuite', "img:///UILibrary_PerkIcons.UIPerk_shadow");
+	Template = NewModuleTemplate('MW_TrojanSuite', "img:///MachineWarfare_Art.module_trojan_suite");
 	// First slice of the Trojan: the disguise is the vanilla stealth effect
 	// (the design's "conditional concealment state"): the enemy ignores the
 	// frame until it breaks concealment by attacking. Per-pod matching and
@@ -244,7 +244,7 @@ static function X2DataTemplate CreateRelicRifle()
 	Template.ItemCat = 'weapon';
 	Template.WeaponCat = 'rifle';
 	Template.WeaponTech = 'magnetic';
-	Template.strImage = "img:///UILibrary_Common.ConvAssaultRifle.ConvAssault_Base";
+	Template.strImage = "img:///MachineWarfare_Art.relic_rifle";
 	Template.Tier = 1;
 
 	Template.RangeAccuracy = class'X2Item_DefaultWeapons'.default.MEDIUM_CONVENTIONAL_RANGE;

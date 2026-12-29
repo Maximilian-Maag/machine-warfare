@@ -20,3 +20,6 @@ Thumbs.db
 # build output
 /dist/
 build/
+
+# python tooling venv
+.venv/

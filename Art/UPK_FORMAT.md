@@ -114,3 +114,29 @@ different counts (0x20), so more than one block shape exists in this export.
 - Whether an editor-format (uncompressed) package loads from a mod folder;
   cooked game packages use chunked compression.
 - The writer itself (`tools/upk_write.py`).
+
+## Route 1 result: template clone (tools/make_art_upk.py)
+
+Assembling a package from scratch is not needed. `UI_Grapple.upk`
+(XComGame/Content/Common/Packages/UI_3D) holds one texture export
+(`T_GrappleUI01`, 128x128, single DXT5 mip, 25715-byte serial blob) whose
+layout is fixed for that size, so each icon is a copy of that blob with the
+texture name and the DXT5 payload replaced:
+
+- blob layout: properties (0..479) | source-art descriptor (16 bytes: 0, len,
+  len, hash) + PNG | mip record `(8, 0, 16384, 16384, hash)` + 16384 bytes
+  DXT5 | a second 2bpp mip run (PVRTC cache, left untouched) | GUID/zero tail.
+- the DXT5 payload starts 20 bytes after the `IEND` chunk and is exactly
+  `128*128` bytes (8bpp); lower mips do not exist (MipTailBaseIdx=7, UI
+  texture, one level).
+- package tables: header prefix (0..name_offset) | name table | import table |
+  export table | header tail (depends + search-name section, copied verbatim)
+  | export data. New texture names are appended to the name table, new exports
+  clone `T_GrappleUI01`'s record (class_index -4 = Texture2D import,
+  outer_index 4 = the template's `Textures` package export) and get fresh
+  serial offsets; the template's own six exports stay in front.
+- patched summary fields: total_header_size, name_count, export_count,
+  import_offset, export_offset, depends_offset, unk_after_depends.
+
+`make art` runs the builder and copies `Content/MachineWarfare_Art.upk`; the
+generated `.upk` is git-ignored, the builder and the PNGs are not.
