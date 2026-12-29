@@ -217,6 +217,11 @@ static function X2DataTemplate CreateTrojanSuite()
 	local X2EquipmentTemplate Template;
 
 	Template = NewModuleTemplate('MW_TrojanSuite', "img:///UILibrary_PerkIcons.UIPerk_shadow");
+	// First slice of the Trojan: the disguise is the vanilla stealth effect
+	// (the design's "conditional concealment state"): the enemy ignores the
+	// frame until it breaks concealment by attacking. Per-pod matching and
+	// the scanner race are not in yet.
+	Template.Abilities.AddItem('MW_CamoStealthBonus');
 	Template.Requirements.RequiredTechs.AddItem('MW_TrojanSuite');
 	AddCost(Template, 'AlienAlloy', 4);
 	AddCost(Template, 'EleriumDust', 4);
