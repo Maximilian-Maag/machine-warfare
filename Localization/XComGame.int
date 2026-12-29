@@ -235,3 +235,15 @@ ClassSummary="A driving frame: no ladders, needs ramps, cheapest chassis."
 
 [MW_ShivSoldier X2CharacterTemplate]
 strCharacterName="SHIV"
+
+[MW_RelicRifle X2WeaponTemplate]
+FriendlyName="Relic Rifle"
+FriendlyNamePlural="Relic Rifles"
+BriefSummary="A rifle rebuilt from a derelict site. There is one in the campaign."
+TacticalText="<Bullet/> Two weapon upgrade slots and an innate +5 aim.\n<Bullet/> Cannot be built; one exists per campaign."
+
+[MW_BuildRelicRifle X2TechTemplate]
+DisplayName="Assemble Relic Rifle"
+Summary="A one-off rifle pulled apart at a derelict site and rebuilt. There is only one."
+CodeName="Memento"
+LongDescription="Shen's notes: it is not a better rifle than the ones we make, it is a different one, and there is exactly one of it in the world. Two upgrade sockets and a sight that was tuned by whoever built it first."

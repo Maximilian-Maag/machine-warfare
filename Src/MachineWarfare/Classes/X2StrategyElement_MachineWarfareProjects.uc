@@ -14,6 +14,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Techs.AddItem(CreateBuildMECTemplate());
 	Techs.AddItem(CreateBuildHeavyTemplate());
 	Techs.AddItem(CreateBuildCamoTemplate());
+	Techs.AddItem(CreateBuildRelicRifleTemplate());
 
 	return Techs;
 }
@@ -79,6 +80,24 @@ static function X2DataTemplate CreateBuildCamoTemplate()
 	return Template;
 }
 
+// The relic weapon: a derelict-site prize, assembled once per campaign (not
+// repeatable), handed over as an inventory item.
+static function X2DataTemplate CreateBuildRelicRifleTemplate()
+{
+	local X2TechTemplate Template;
+
+	Template = CreateBuildProjectTemplate('MW_BuildRelicRifle', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Modular_Weapons", 21);
+	Template.bRepeatable = false;
+
+	AddCost(Template, 'Supplies', 150);
+	AddCost(Template, 'AlienAlloy', 25);
+	AddCost(Template, 'EleriumDust', 10);
+
+	Template.ResearchCompletedFn = BuildRelicRifle;
+
+	return Template;
+}
+
 static function X2TechTemplate CreateBuildProjectTemplate(name TemplateName, string Image, int Days)
 {
 	local X2TechTemplate Template;
@@ -127,6 +146,31 @@ static function BuildHeavy(XComGameState NewGameState, XComGameState_Tech TechSt
 static function BuildCamo(XComGameState NewGameState, XComGameState_Tech TechState)
 {
 	CreateFrameSoldier(NewGameState, 'MW_CamoSoldier');
+}
+
+static function BuildRelicRifle(XComGameState NewGameState, XComGameState_Tech TechState)
+{
+	local XComGameStateHistory History;
+	local XComGameState_HeadquartersXCom XComHQ;
+	local X2ItemTemplate ItemTemplate;
+	local XComGameState_Item ItemState;
+
+	History = `XCOMHISTORY;
+	XComHQ = XComGameState_HeadquartersXCom(History.GetSingleGameStateObjectForClass(class'XComGameState_HeadquartersXCom'));
+	if (XComHQ == none)
+	{
+		return;
+	}
+
+	ItemTemplate = class'X2ItemTemplateManager'.static.GetItemTemplateManager().FindItemTemplate('MW_RelicRifle');
+	if (ItemTemplate == none)
+	{
+		return;
+	}
+
+	XComHQ = XComGameState_HeadquartersXCom(NewGameState.ModifyStateObject(class'XComGameState_HeadquartersXCom', XComHQ.ObjectID));
+	ItemState = ItemTemplate.CreateInstanceFromTemplate(NewGameState);
+	XComHQ.PutItemInInventory(NewGameState, ItemState, true);
 }
 
 // Same shape as the vanilla BuildSpark completion: new unit from the

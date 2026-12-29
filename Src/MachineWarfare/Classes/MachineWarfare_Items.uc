@@ -18,6 +18,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Items.AddItem(CreateRepairRig());
 	Items.AddItem(CreateOverdriveCore());
 	Items.AddItem(CreateTrojanSuite());
+	Items.AddItem(CreateRelicRifle());
 
 	return Items;
 }
@@ -225,6 +226,55 @@ static function X2DataTemplate CreateTrojanSuite()
 	Template.Requirements.RequiredTechs.AddItem('MW_TrojanSuite');
 	AddCost(Template, 'AlienAlloy', 4);
 	AddCost(Template, 'EleriumDust', 4);
+
+	return Template;
+}
+
+// The relic weapon: a one-of-a-kind rifle (one per campaign - the Proving
+// Ground project that yields it is not repeatable). Its worth is the effect
+// rather than the damage: two upgrade slots and an innate aim bonus.
+static function X2DataTemplate CreateRelicRifle()
+{
+	local X2WeaponTemplate Template;
+
+	`CREATE_X2TEMPLATE(class'X2WeaponTemplate', Template, 'MW_RelicRifle');
+	Template.WeaponPanelImage = "_ConventionalRifle";
+	Template.EquipSound = "Conventional_Weapon_Equip";
+
+	Template.ItemCat = 'weapon';
+	Template.WeaponCat = 'rifle';
+	Template.WeaponTech = 'magnetic';
+	Template.strImage = "img:///UILibrary_Common.ConvAssaultRifle.ConvAssault_Base";
+	Template.Tier = 1;
+
+	Template.RangeAccuracy = class'X2Item_DefaultWeapons'.default.MEDIUM_CONVENTIONAL_RANGE;
+	Template.BaseDamage = class'X2Item_DefaultWeapons'.default.ASSAULTRIFLE_CONVENTIONAL_BASEDAMAGE;
+	Template.BaseDamage.Damage += 3;
+	Template.BaseDamage.Crit += 1;
+	Template.BaseDamage.Pierce += 1;
+	Template.Aim = 5;
+	Template.CritChance = 5;
+	Template.iClipSize = 4;
+	Template.iSoundRange = class'X2Item_DefaultWeapons'.default.ASSAULTRIFLE_CONVENTIONAL_ISOUNDRANGE;
+	Template.iEnvironmentDamage = class'X2Item_DefaultWeapons'.default.ASSAULTRIFLE_CONVENTIONAL_IENVIRONMENTDAMAGE;
+
+	Template.NumUpgradeSlots = 2;
+	Template.InventorySlot = eInvSlot_PrimaryWeapon;
+
+	Template.Abilities.AddItem('StandardShot');
+	Template.Abilities.AddItem('Overwatch');
+	Template.Abilities.AddItem('OverwatchShot');
+	Template.Abilities.AddItem('Reload');
+	Template.Abilities.AddItem('HotLoadAmmo');
+
+	Template.GameArchetype = "WP_AssaultRifle_CV.WP_AssaultRifle_CV";
+	Template.UIArmoryCameraPointTag = 'UIPawnLocation_WeaponUpgrade_AssaultRifle';
+	Template.iPhysicsImpulse = 5;
+
+	Template.CanBeBuilt = false;
+	Template.bInfiniteItem = false;
+	Template.fKnockbackDamageAmount = 5.0f;
+	Template.DamageTypeTemplateName = 'Projectile_MagXCom';
 
 	return Template;
 }
