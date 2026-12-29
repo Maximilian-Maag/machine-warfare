@@ -3,12 +3,14 @@ DIST     := dist
 ZIP      := $(DIST)/$(MOD).zip
 BUILD    := build
 
-# Where the game reads local (non-workshop) mods from. On this machine the
-# game runs under Proton, so the mods folder sits in the Proton prefix's
-# Documents directory (ModRootDirs=../../XcomGame/Mods/ in the game's
-# XComEngine.ini). Override on the command line if your install differs:
-# make install MODS_DIR=/path/to/Mods
-MODS_DIR ?= $(HOME)/.steam/steam/steamapps/compatdata/268500/pfx/drive_c/users/steamuser/Documents/my games/XCOM2 War of the Chosen/XComGame/Mods
+# Where the game reads local (non-workshop) mods from. War of the Chosen
+# scans the install-folder Mods directory (XCom2-WarOfTheChosen/XComGame/Mods
+# — ModRootDirs=../../XcomGame/Mods/ in the game's engine config) and the
+# active list lives in the matching Config/DefaultModOptions.ini. Override on
+# the command line if your install differs: make install MODS_DIR=/path/to/Mods
+GAME_ROOT ?= $(HOME)/Games/Steam/steamapps/common/XCOM 2/XCom2-WarOfTheChosen/XComGame
+MODS_DIR  ?= $(GAME_ROOT)/Mods
+MOD_OPTIONS ?= $(GAME_ROOT)/Config/DefaultModOptions.ini
 
 MOD_FILES := $(MOD).XComMod Config Localization Src
 
@@ -80,7 +82,8 @@ package: check
 install: package
 	@mkdir -p "$(MODS_DIR)/$(MOD)"
 	@unzip -qo $(ZIP) -d "$(MODS_DIR)/$(MOD)"
-	@echo "installed to $(MODS_DIR)/$(MOD)"
+	@grep -q '^ActiveMods="$(MOD)"' "$(MOD_OPTIONS)" || printf 'ActiveMods="$(MOD)"\r\n' >> "$(MOD_OPTIONS)"
+	@echo "installed to $(MODS_DIR)/$(MOD) and enabled in $(MOD_OPTIONS)"
 
 clean:
 	@rm -rf $(DIST) $(BUILD)

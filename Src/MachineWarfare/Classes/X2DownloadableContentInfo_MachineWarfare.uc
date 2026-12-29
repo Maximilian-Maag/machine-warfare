@@ -10,6 +10,8 @@ static event OnPostTemplatesCreated()
 
 	ItemManager = class'X2ItemTemplateManager'.static.GetItemTemplateManager();
 
+	`Warn("Machine Warfare: OnPostTemplatesCreated");
+
 	if (ItemManager.FindItemTemplate('MW_ThirdArm') == none)
 	{
 		`LOG("Machine Warfare: MW_ThirdArm item template did not register");
@@ -30,6 +32,8 @@ static event InstallNewCampaign(XComGameState StartState)
 	local XComGameState_HeadquartersXCom XComHQ;
 	local StateObjectReference UnitRef;
 	local int i, NumStarting;
+
+	`Warn("Machine Warfare: InstallNewCampaign");
 
 	foreach StartState.IterateByClassType(class'XComGameState_HeadquartersXCom', XComHQ)
 	{
