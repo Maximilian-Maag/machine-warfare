@@ -6,6 +6,12 @@ class X2StrategyElement_MachineWarfareTechs extends X2StrategyElement;
 static function array<X2DataTemplate> CreateTemplates()
 {
 	local array<X2DataTemplate> Techs;
+	local MW_GuardAnchor GuardAnchor;
+
+	// State holder for the squad manipulator guard (see MW_GuardAnchor).
+	GuardAnchor = new class'MW_GuardAnchor';
+	GuardAnchor.SetTemplateName('MW_GuardAnchor');
+	Techs.AddItem(GuardAnchor);
 
 	Techs.AddItem(CreateModuleTechTemplate('MW_ThirdArm', "img:///UILibrary_StrategyImages.ResearchTech.TECH_EXOSuit", 5));
 	Techs.AddItem(CreateModuleTechTemplate('MW_Plating', "img:///UILibrary_StrategyImages.ResearchTech.TECH_Nanofiber_Materials", 3));

@@ -25,6 +25,29 @@ static event OnPostTemplatesCreated()
 		$ ", gremlin class template " $ (class'X2SoldierClassTemplateManager'.static.GetSoldierClassTemplateManager().FindSoldierClassTemplate('MW_Gremlin') != none));
 }
 
+// The squad-manipulator guard registers an event listener; the event
+// manager can be reset around mission transitions, so re-assert it from
+// every strategy-layer entry point.
+static event OnLoadedSavedGame()
+{
+	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+}
+
+static event OnLoadedSavedGameToStrategy()
+{
+	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+}
+
+static event OnPostMission()
+{
+	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+}
+
+static event OnExitPostMissionSequence()
+{
+	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+}
+
 // New campaign: the vanilla start hands us four human rookies. Replace the
 // whole crew with machines. One Gremlin (the frame with the manipulator
 // built in) goes into the starting squad every time; the rest of the slots
@@ -90,6 +113,8 @@ static event InstallNewCampaign(XComGameState StartState)
 	}
 
 	`LOG("Machine Warfare: crew after = " $ XComHQ.Crew.Length $ ", squad = " $ XComHQ.Squad.Length);
+
+	class'MW_ManipulatorGuard'.static.EnsureRegistered();
 }
 
 // Build one machine unit from its character template, class it and put it on
