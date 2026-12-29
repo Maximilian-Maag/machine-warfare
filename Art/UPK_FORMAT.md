@@ -69,6 +69,41 @@ depends_offset (3827) exactly. Negative class_index = -1 - import_index.
    holds the small mips as 4,4,0,32,32,data / 2,2,0,32,32,data / 1,1,1,0,0 -
    layout not pinned down yet.
 
+## Cooked game packages: chunked compression
+
+CookedPCConsole packages (epic 845 / licensee 120) carry a compressed-chunk
+table in the summary: after the engine/cooker version fields comes
+CompressionFlags=1, chunk count=1, then one 16-byte record
+(UncompressedOffset, UncompressedSize, CompressedOffset, CompressedSize).
+Example `UILibrary_DLCImages_SF.upk` (2781 bytes): record (173, 167016, 189, 2592);
+the file really ends at 189+2592.
+
+At CompressedOffset: FCompressedChunkHeader { Tag 0x9E2A83C1, ChunkSize 0x200000,
+{CompSize, UncompSize}, then N x {CompSize, UncompSize} }, then the block bytes.
+For that file: 2568 compressed -> 167016 uncompressed, block data at 213.
+
+Tried and failed on the block bytes: raw deflate (-15), zlib (15/31/47),
+LZO1X via python minilzo (out_len 167016, every start offset 190..420).
+So XCOM 2's block codec is not the standard one these tools assume, or the
+block has a prefix the trials did not hit. Cooked packages are therefore
+read-only-by-guesswork for now; the writer should target editor format
+(the format the SDK editor saves and that EngineResources.upk uses).
+
+## Texture2D mip block (DefaultTexture, post-source-art)
+
+After the PNG the bytes are (offsets relative to the export start):
+  28431: 8, 0, 8192, 8192, 115329, <8192 bytes>
+  36643: 128, 128, 0, 2048, 2048, 123545, <2048 bytes>
+  38715: 64, 64, 0, 512, 512, 125617, <512 bytes>
+  39251: 32, 32, 0, 128, ...
+  39403: 16, 16, 0, 32, ...
+  39459: 8, 8, 0, 8, ...
+  39491: 4, 4, 0, 8, ...
+A second similar run starts at 43695 (128,128,0,1024...) - not identified.
+Records look like (SizeX, SizeY, 0, SizeBytes, SizeBytes, <id>, data); the
+first record's 8192 and the 128x128 record's 2048 do not line up with the
+square image sizes, so the exact mapping is still open.
+
 ## Not done
 
 - Mip record layout / DXT encoding path.
