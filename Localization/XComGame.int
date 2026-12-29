@@ -97,3 +97,21 @@ strCharacterName="Heavy"
 [MW_HeavyFrameBonus X2AbilityTemplate]
 LocFriendlyName="Heavy Frame"
 LocLongDescription="Intrinsic cover and maximum armour built into the frame."
+
+[MW_BuildDrone X2TechTemplate]
+DisplayName="Assemble Drone"
+Summary="A captured ADVENT MEC's sensor head and rotors, wired into a flying scout frame."
+CodeName="Wasp"
+LongDescription="Shen's notes: the enemy builds its MECs by the hundred, so their parts are not scarce. The flight frame is the cheap rebuild: a sensor head, a rotor ring and the board we know how to talk to."
+
+[MW_BuildMEC X2TechTemplate]
+DisplayName="Assemble MEC"
+Summary="An ADVENT MEC chassis, rebuilt for us. A standard walker frame."
+CodeName="Mule"
+LongDescription="Shen's notes: the walker is the plainest frame we make. Two sockets, one rifle, and a chassis that can stand in the open and take a round without falling over."
+
+[MW_BuildHeavy X2TechTemplate]
+DisplayName="Assemble Heavy Frame"
+Summary="A Sectopod's armour and power plant, rebuilt as a heavy frame. No sockets; it carries its protection itself."
+CodeName="Anvil"
+LongDescription="Shen's notes: the Sectopod is a wall that walks. Rebuilt for a soldier it will not carry modules - there is nowhere to fit them - but nothing in the field shrugs off fire like it does."
