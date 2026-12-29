@@ -90,8 +90,11 @@ manipulator built into the frame) plus RobotImmunities. The class uses the
 Specialist's protocol layout, since the protocols live on the gremlin weapon.
 Loadout `SquaddieMWGremlin` is in `Config/XComGameData.ini`.
 
-Still to do: the random tier-1 pool that replaces recruits (drones, MECs,
-SPARKs), and fielding the Gremlin as a guaranteed starting unit.
+The rest of the starting roster is a random draw from the tier-1 pool:
+`MW_DroneSoldier` (flying scout, light frame, three slots, no manipulator),
+`MW_MECSoldier` (walker standard, two slots, can take cover) and the vanilla
+`SparkSoldier`. Everything shares `MW_MachineCharacterGenerator`, which names
+machines after their template (`Drone-4821`, `MEC-0197`, `Gremlin-3310`).
 
 The Gremlin's ability is built into the frame, not a module: if it dies before
 the player has the third arm researched and built, the capability is gone with

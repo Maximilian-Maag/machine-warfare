@@ -72,10 +72,21 @@ static event InstallNewCampaign(XComGameState StartState)
 	// The Gremlin always starts; it is the manipulator carrier.
 	CreateMachineSoldier(StartState, XComHQ, 'MW_GremlinSoldier');
 
-	// Tier-1 pool. SPARKs for now.
+	// Tier-1 pool: drones, MECs and SPARKs, drawn at random per slot.
 	for (i = 1; i < NumStarting; ++i)
 	{
-		CreateMachineSoldier(StartState, XComHQ, 'SparkSoldier');
+		switch (Rand(3))
+		{
+		case 0:
+			CreateMachineSoldier(StartState, XComHQ, 'MW_DroneSoldier');
+			break;
+		case 1:
+			CreateMachineSoldier(StartState, XComHQ, 'MW_MECSoldier');
+			break;
+		default:
+			CreateMachineSoldier(StartState, XComHQ, 'SparkSoldier');
+			break;
+		}
 	}
 
 	`LOG("Machine Warfare: crew after = " $ XComHQ.Crew.Length $ ", squad = " $ XComHQ.Squad.Length);

@@ -68,3 +68,21 @@ AbilityTreeTitles[1]="Field Support"
 
 [MW_GremlinSoldier X2CharacterTemplate]
 strCharacterName="Gremlin"
+
+[MW_Drone X2SoldierClassTemplate]
+DisplayName="Drone"
+ClassSummary="A flying scout. No manipulator, no cover; the light frame carries the most modules."
+LeftAbilityTreeTitle="Protocols"
+RightAbilityTreeTitle="Field Support"
+AbilityTreeTitles[0]="Protocols"
+AbilityTreeTitles[1]="Field Support"
+
+[MW_MEC X2SoldierClassTemplate]
+DisplayName="MEC"
+ClassSummary="A walker standard frame. Two module slots and it can use cover."
+
+[MW_DroneSoldier X2CharacterTemplate]
+strCharacterName="Drone"
+
+[MW_MECSoldier X2CharacterTemplate]
+strCharacterName="MEC"
