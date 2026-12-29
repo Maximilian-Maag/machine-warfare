@@ -247,3 +247,8 @@ DisplayName="Assemble Relic Rifle"
 Summary="A one-off rifle pulled apart at a derelict site and rebuilt. There is only one."
 CodeName="Memento"
 LongDescription="Shen's notes: it is not a better rifle than the ones we make, it is a different one, and there is exactly one of it in the world. Two upgrade sockets and a sight that was tuned by whoever built it first."
+
+[MW_TrojanDisguise X2AbilityTemplate]
+LocFriendlyName="Trojan Disguise"
+LocLongDescription="The frame reads as one of them until it acts."
+LocHelpText="The enemy ignores the frame until it attacks."

@@ -31,21 +31,25 @@ static event OnPostTemplatesCreated()
 static event OnLoadedSavedGame()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+	class'MW_TrojanWatcher'.static.EnsureRegistered();
 }
 
 static event OnLoadedSavedGameToStrategy()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+	class'MW_TrojanWatcher'.static.EnsureRegistered();
 }
 
 static event OnPostMission()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+	class'MW_TrojanWatcher'.static.EnsureRegistered();
 }
 
 static event OnExitPostMissionSequence()
 {
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+	class'MW_TrojanWatcher'.static.EnsureRegistered();
 }
 
 // New campaign: the vanilla start hands us four human rookies. Replace the
@@ -115,6 +119,7 @@ static event InstallNewCampaign(XComGameState StartState)
 	`LOG("Machine Warfare: crew after = " $ XComHQ.Crew.Length $ ", squad = " $ XComHQ.Squad.Length);
 
 	class'MW_ManipulatorGuard'.static.EnsureRegistered();
+	class'MW_TrojanWatcher'.static.EnsureRegistered();
 }
 
 // Build one machine unit from its character template, class it and put it on
