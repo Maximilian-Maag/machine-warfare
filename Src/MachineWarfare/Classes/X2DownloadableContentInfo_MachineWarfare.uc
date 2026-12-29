@@ -10,8 +10,6 @@ static event OnPostTemplatesCreated()
 
 	ItemManager = class'X2ItemTemplateManager'.static.GetItemTemplateManager();
 
-	`Warn("Machine Warfare: OnPostTemplatesCreated");
-
 	if (ItemManager.FindItemTemplate('MW_ThirdArm') == none)
 	{
 		`LOG("Machine Warfare: MW_ThirdArm item template did not register");
@@ -20,6 +18,11 @@ static event OnPostTemplatesCreated()
 	{
 		`LOG("Machine Warfare: templates loaded");
 	}
+
+	// Probe: the character template and soldier class are what the first
+	// mission's roster swap depends on.
+	`LOG("Machine Warfare: gremlin char template " $ (class'X2CharacterTemplateManager'.static.GetCharacterTemplateManager().FindCharacterTemplate('MW_GremlinSoldier') != none)
+		$ ", gremlin class template " $ (class'X2SoldierClassTemplateManager'.static.GetSoldierClassTemplateManager().FindSoldierClassTemplate('MW_Gremlin') != none));
 }
 
 // New campaign: the vanilla start hands us four human rookies. Replace the
@@ -31,9 +34,10 @@ static event InstallNewCampaign(XComGameState StartState)
 {
 	local XComGameState_HeadquartersXCom XComHQ;
 	local StateObjectReference UnitRef;
+	local XComGameState_Unit UnitState;
 	local int i, NumStarting;
 
-	`Warn("Machine Warfare: InstallNewCampaign");
+	`LOG("Machine Warfare: InstallNewCampaign enter");
 
 	foreach StartState.IterateByClassType(class'XComGameState_HeadquartersXCom', XComHQ)
 	{
@@ -42,17 +46,24 @@ static event InstallNewCampaign(XComGameState StartState)
 
 	if (XComHQ == none)
 	{
+		`LOG("Machine Warfare: no XComHQ in the start state");
 		return;
 	}
 
-	// Drop the human starting soldiers (the crew consists only of them at
-	// this point; staff are added later). Crew is privatewrite, so go
+	`LOG("Machine Warfare: crew before = " $ XComHQ.Crew.Length);
+
+	// Drop the human starting soldiers. Crew also holds non-soldiers, so
+	// only remove units that are soldiers. Crew is privatewrite, so go
 	// through RemoveFromCrew; Squad is a plain array.
 	for (i = XComHQ.Crew.Length - 1; i >= 0; --i)
 	{
 		UnitRef = XComHQ.Crew[i];
-		StartState.RemoveStateObject(UnitRef.ObjectID);
-		XComHQ.RemoveFromCrew(UnitRef);
+		UnitState = XComGameState_Unit(StartState.GetGameStateForObjectID(UnitRef.ObjectID));
+		if (UnitState != none && UnitState.IsSoldier())
+		{
+			StartState.RemoveStateObject(UnitRef.ObjectID);
+			XComHQ.RemoveFromCrew(UnitRef);
+		}
 	}
 	XComHQ.Squad.Length = 0;
 
@@ -66,6 +77,8 @@ static event InstallNewCampaign(XComGameState StartState)
 	{
 		CreateMachineSoldier(StartState, XComHQ, 'SparkSoldier');
 	}
+
+	`LOG("Machine Warfare: crew after = " $ XComHQ.Crew.Length $ ", squad = " $ XComHQ.Squad.Length);
 }
 
 // Build one machine unit from its character template, class it and put it on
@@ -78,6 +91,13 @@ static function XComGameState_Unit CreateMachineSoldier(XComGameState StartState
 	ProfileSettings = `XPROFILESETTINGS;
 
 	UnitState = `CHARACTERPOOLMGR.CreateCharacter(StartState, ProfileSettings.Data.m_eCharPoolUsage, CharacterTemplate);
+
+	if (UnitState == none)
+	{
+		`LOG("Machine Warfare: CreateCharacter returned none for " $ CharacterTemplate);
+		return none;
+	}
+
 	UnitState.RandomizeStats();
 	UnitState.StartingRank = 1;
 	UnitState.SetXPForRank(1);
@@ -92,6 +112,8 @@ static function XComGameState_Unit CreateMachineSoldier(XComGameState StartState
 	{
 		XComHQ.Squad.AddItem(UnitState.GetReference());
 	}
+
+	`LOG("Machine Warfare: created " $ CharacterTemplate);
 
 	return UnitState;
 }
