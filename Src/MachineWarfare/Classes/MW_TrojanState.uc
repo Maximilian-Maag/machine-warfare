@@ -5,6 +5,11 @@ class MW_TrojanState extends XComGameState_BaseObject;
 // just the list of group object IDs that have seen through a disguise.
 var array<int> AwareGroupIDs;
 
+// Pods that rolled a scanner for this mission. Rolled once at tactical
+// start (difficulty-based odds, DESIGN.md "DECIDED"): rookies 1/6, veteran
+// 1/5, commander 1/3, legend 1/2.
+var array<int> ScannerGroupIDs;
+
 // Scanner groups whose scan is resolving on their next turn (Signal Jammer
 // buys that one extra turn).
 var array<int> ScanPendingGroupIDs;

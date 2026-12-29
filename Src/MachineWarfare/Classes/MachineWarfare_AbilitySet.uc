@@ -14,6 +14,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(HeavyFrameBonusAbility());
 	Templates.AddItem(CamoStealthBonusAbility());
 	Templates.AddItem(TrojanDisguiseAbility());
+	Templates.AddItem(EmergencyDisengageAbility());
 
 	return Templates;
 }
@@ -199,6 +200,57 @@ static function X2AbilityTemplate TrojanDisguiseAbility()
 	StealthEffect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
 	StealthEffect.bRemoveWhenTargetConcealmentBroken = true;
 	Template.AddTargetEffect(StealthEffect);
+
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+
+	return Template;
+}
+
+// Fallback when the disguise is blown (DESIGN.md, "Balance intent"): one
+// free move per mission, only usable once the frame is no longer disguised
+// (no Shadow effect left). A free action with a single charge per mission:
+// it costs no action point, so the frame can step back out of line of sight
+// and the squad has to reach it.
+static function X2AbilityTemplate EmergencyDisengageAbility()
+{
+	local X2AbilityTemplate Template;
+	local X2AbilityCharges Charges;
+	local X2AbilityCost_Charges ChargeCost;
+	local X2Effect_GrantActionPoints PointEffect;
+	local X2Condition_UnitEffects EffectCondition;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_EmergencyDisengage');
+	Template.IconImage = "img:///MachineWarfare_Art.module_trojan_suite";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = EAbilityIconBehavior_AlwaysShow;
+	Template.Hostility = eHostility_Neutral;
+
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.PlayerInputTrigger);
+
+	Charges = new class'X2AbilityCharges';
+	Charges.InitialCharges = 1;
+	Template.AbilityCharges = Charges;
+
+	ChargeCost = new class'X2AbilityCost_Charges';
+	ChargeCost.NumCharges = 1;
+	Template.AbilityCosts.AddItem(ChargeCost);
+
+	Template.AbilityCosts.AddItem(default.FreeActionCost);
+
+	Template.AbilityShooterConditions.AddItem(default.LivingShooterProperty);
+	Template.AddShooterEffectExclusions();
+
+	// Only while the disguise is gone.
+	EffectCondition = new class'X2Condition_UnitEffects';
+	EffectCondition.AddExcludeEffect('Shadow', 'AA_UnitIsConcealed');
+	Template.AbilityShooterConditions.AddItem(EffectCondition);
+
+	PointEffect = new class'X2Effect_GrantActionPoints';
+	PointEffect.NumActionPoints = 1;
+	PointEffect.PointType = class'X2CharacterTemplateManager'.default.StandardActionPoint;
+	Template.AddTargetEffect(PointEffect);
 
 	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
 

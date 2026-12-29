@@ -36,6 +36,10 @@ static function EnsureRegistered()
 	{
 		`XEVENTMGR.RegisterForEvent(SourceObj, 'UnitGroupTurnEnded', class'MW_TrojanWatcher'.static.OnGroupTurnEnded, ELD_OnStateSubmitted, 50, , true);
 	}
+	if (!`XEVENTMGR.IsRegistered(SourceObj, 'OnTacticalBeginPlay', ELD_OnStateSubmitted, class'MW_TrojanWatcher'.static.OnTacticalBeginPlay))
+	{
+		`XEVENTMGR.RegisterForEvent(SourceObj, 'OnTacticalBeginPlay', class'MW_TrojanWatcher'.static.OnTacticalBeginPlay, ELD_OnStateSubmitted, 50, , true);
+	}
 }
 
 static function MW_TrojanState GetState()
@@ -62,12 +66,79 @@ static function bool IsDisguised(XComGameState_Unit UnitState)
 	return UnitState != none && UnitState.IsAlive() && UnitState.GetTeam() == eTeam_XCOM && UnitState.HasSoldierAbility('MW_TrojanDisguise');
 }
 
-static function bool IsScanner(XComGameState_Unit UnitState)
+// Can this enemy unit carry a scanner? (ADVENT officer / shieldbearer class)
+static function bool IsScannerTemplate(XComGameState_Unit UnitState)
 {
 	local string TemplateName;
 
 	TemplateName = string(UnitState.GetMyTemplateName());
 	return InStr(TemplateName, "AdvCaptain") == 0 || InStr(TemplateName, "AdvShieldBearer") == 0;
+}
+
+// Tactical start: decide which pods carry a scanner this mission. The roll
+// is per pod, once; reinforcements that arrive later are not scanned for.
+static function EventListenerReturn OnTacticalBeginPlay(Object EventData, Object EventSource, XComGameState GameState, Name Event, Object CallbackData)
+{
+	local XComGameStateHistory History;
+	local XComGameState_CampaignSettings Settings;
+	local XComGameState_AIGroup GroupState;
+	local XComGameState_Unit Member;
+	local StateObjectReference MemberRef;
+	local XComGameState NewGameState;
+	local MW_TrojanState TrojanState;
+	local int Chance;
+	local bool bCandidate;
+
+	History = `XCOMHISTORY;
+	Settings = XComGameState_CampaignSettings(History.GetSingleGameStateObjectForClass(class'XComGameState_CampaignSettings'));
+
+	// Rookie 1/6, veteran 1/5, commander 1/3, legend 1/2.
+	Chance = 20;
+	if (Settings != none)
+	{
+		switch (Settings.DifficultySetting)
+		{
+		case 0: Chance = 17; break;
+		case 1: Chance = 20; break;
+		case 2: Chance = 33; break;
+		default: Chance = 50; break;
+		}
+	}
+
+	TrojanState = GetState();
+	if (TrojanState == none)
+	{
+		return ELR_NoInterrupt;
+	}
+
+	NewGameState = class'XComGameStateContext_ChangeContainer'.static.CreateChangeState("Machine Warfare: scanner roll");
+	TrojanState = MW_TrojanState(NewGameState.ModifyStateObject(class'MW_TrojanState', TrojanState.ObjectID));
+	TrojanState.ScannerGroupIDs.Length = 0;
+	TrojanState.ScanPendingGroupIDs.Length = 0;
+	TrojanState.AwareGroupIDs.Length = 0;
+
+	foreach History.IterateByClassType(class'XComGameState_AIGroup', GroupState)
+	{
+		bCandidate = false;
+		foreach GroupState.m_arrMembers(MemberRef)
+		{
+			Member = XComGameState_Unit(History.GetGameStateForObjectID(MemberRef.ObjectID));
+			if (Member != none && Member.IsAlive() && IsScannerTemplate(Member))
+			{
+				bCandidate = true;
+				break;
+			}
+		}
+		if (bCandidate && Rand(100) < Chance)
+		{
+			TrojanState.ScannerGroupIDs.AddItem(GroupState.ObjectID);
+		}
+	}
+
+	`XCOMGAME.GameRuleset.SubmitGameState(NewGameState);
+	`LOG("Machine Warfare: scanner pods this mission = " $ TrojanState.ScannerGroupIDs.Length);
+
+	return ELR_NoInterrupt;
 }
 
 static function bool GroupCanSeeUnit(XComGameState_AIGroup GroupState, XComGameState_Unit UnitState)
@@ -259,12 +330,9 @@ static function EventListenerReturn OnGroupTurnEnded(Object EventData, Object Ev
 {
 	local XComGameState_AIGroup GroupState;
 	local XComGameStateHistory History;
-	local XComGameState_Unit Member;
 	local XComGameState_Unit UnitState;
-	local StateObjectReference MemberRef;
 	local MW_TrojanState TrojanState;
 	local XComGameState NewGameState;
-	local bool bScanner;
 	local bool bJammer;
 	local bool bPending;
 
@@ -275,23 +343,8 @@ static function EventListenerReturn OnGroupTurnEnded(Object EventData, Object Ev
 	}
 
 	History = `XCOMHISTORY;
-	bScanner = false;
-	foreach GroupState.m_arrMembers(MemberRef)
-	{
-		Member = XComGameState_Unit(History.GetGameStateForObjectID(MemberRef.ObjectID));
-		if (Member != none && Member.IsAlive() && IsScanner(Member))
-		{
-			bScanner = true;
-			break;
-		}
-	}
-	if (!bScanner)
-	{
-		return ELR_NoInterrupt;
-	}
-
 	TrojanState = GetState();
-	if (TrojanState == none)
+	if (TrojanState == none || TrojanState.ScannerGroupIDs.Find(GroupState.ObjectID) == INDEX_NONE)
 	{
 		return ELR_NoInterrupt;
 	}

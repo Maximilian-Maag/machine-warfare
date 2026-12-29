@@ -252,3 +252,7 @@ LongDescription="Shen's notes: it is not a better rifle than the ones we make, i
 LocFriendlyName="Trojan Disguise"
 LocLongDescription="The frame reads as one of them until it acts."
 LocHelpText="The enemy ignores the frame until it attacks."
+[MW_EmergencyDisengage X2AbilityTemplate]
+LocFriendlyName="Emergency Disengage"
+LocLongDescription="One free move per mission once the disguise is blown."
+LocHelpText="The frame steps back out of sight; the squad has to reach it."

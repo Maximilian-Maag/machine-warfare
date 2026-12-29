@@ -223,6 +223,7 @@ static function X2DataTemplate CreateTrojanSuite()
 	// frame until it breaks concealment by attacking. Per-pod matching and
 	// the scanner race are not in yet.
 	Template.Abilities.AddItem('MW_TrojanDisguise');
+	Template.Abilities.AddItem('MW_EmergencyDisengage');
 	Template.Requirements.RequiredTechs.AddItem('MW_TrojanSuite');
 	AddCost(Template, 'AlienAlloy', 4);
 	AddCost(Template, 'EleriumDust', 4);
