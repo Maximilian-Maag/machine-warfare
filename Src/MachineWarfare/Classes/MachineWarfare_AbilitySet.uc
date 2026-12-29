@@ -112,6 +112,7 @@ static function X2AbilityTemplate HeavyFrameBonusAbility()
 {
 	local X2AbilityTemplate Template;
 	local X2Effect_PersistentStatChange Effect;
+	local MW_Effect_HeavyCover CoverEffect;
 
 	`CREATE_X2ABILITY_TEMPLATE(Template, 'MW_HeavyFrameBonus');
 	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_platedarmor";
@@ -127,10 +128,16 @@ static function X2AbilityTemplate HeavyFrameBonusAbility()
 	Effect = new class'X2Effect_PersistentStatChange';
 	Effect.BuildPersistentEffect(1, true, false, false);
 	Effect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
-	Effect.AddPersistentStatChange(eStat_Defense, 40);
 	Effect.AddPersistentStatChange(eStat_ArmorChance, 100);
 	Effect.AddPersistentStatChange(eStat_ArmorMitigation, 2);
 	Template.AddTargetEffect(Effect);
+
+	// Intrinsic cover: full from the front arc, half from the rear cone
+	// (MW_Effect_HeavyCover.GetToHitAsTargetModifiers).
+	CoverEffect = new class'MW_Effect_HeavyCover';
+	CoverEffect.BuildPersistentEffect(1, true, false, false);
+	CoverEffect.SetDisplayInfo(ePerkBuff_Passive, Template.LocFriendlyName, Template.GetMyLongDescription(), Template.IconImage, false, , Template.AbilitySourceName);
+	Template.AddTargetEffect(CoverEffect);
 
 	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
 
