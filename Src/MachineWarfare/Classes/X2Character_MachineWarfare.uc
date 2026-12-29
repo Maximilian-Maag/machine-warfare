@@ -10,6 +10,7 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(CreateMECSoldier());
 	Templates.AddItem(CreateHeavySoldier());
 	Templates.AddItem(CreateCamoSoldier());
+	Templates.AddItem(CreateShivSoldier());
 
 	return Templates;
 }
@@ -260,6 +261,50 @@ static function X2CharacterTemplate CreateCamoSoldier()
 	CharTemplate.DefaultSoldierClass = 'MW_Camo';
 
 	CharTemplate.Abilities.AddItem('MW_CamoStealthBonus');
+
+	return CharTemplate;
+}
+
+// Driving frame (SHIV): the cheapest chassis. No ladders, no climbing, no
+// drop-down - it needs ramps and stairs and is slow in rough terrain. Two
+// slots. This is the frame the Hover Conversion module is meant to convert.
+static function X2CharacterTemplate CreateShivSoldier()
+{
+	local X2CharacterTemplate CharTemplate;
+
+	CharTemplate = CreateMachineTemplate('MW_ShivSoldier');
+
+	CharTemplate.bCanUse_eTraversal_Normal = true;
+	CharTemplate.bCanUse_eTraversal_ClimbOver = false;
+	CharTemplate.bCanUse_eTraversal_ClimbOnto = false;
+	CharTemplate.bCanUse_eTraversal_ClimbLadder = false;
+	CharTemplate.bCanUse_eTraversal_DropDown = false;
+	CharTemplate.bCanUse_eTraversal_Grapple = false;
+	CharTemplate.bCanUse_eTraversal_Landing = true;
+	CharTemplate.bCanUse_eTraversal_BreakWindow = false;
+	CharTemplate.bCanUse_eTraversal_KickDoor = true;
+	CharTemplate.bCanUse_eTraversal_JumpUp = false;
+	CharTemplate.bCanUse_eTraversal_WallClimb = false;
+	CharTemplate.bCanUse_eTraversal_BreakWall = false;
+	CharTemplate.bCanUse_eTraversal_Flying = false;
+	CharTemplate.bCanTakeCover = true;
+
+	CharTemplate.CharacterBaseStats[eStat_HP] = 6;
+	CharTemplate.CharacterBaseStats[eStat_Offense] = 65;
+	CharTemplate.CharacterBaseStats[eStat_Defense] = 0;
+	CharTemplate.CharacterBaseStats[eStat_Mobility] = 10;
+	CharTemplate.CharacterBaseStats[eStat_SightRadius] = 24;
+	CharTemplate.CharacterBaseStats[eStat_Will] = 35;
+	CharTemplate.CharacterBaseStats[eStat_FlightFuel] = 0;
+	CharTemplate.CharacterBaseStats[eStat_UtilityItems] = 2;
+	CharTemplate.CharacterBaseStats[eStat_AlertLevel] = 2;
+	CharTemplate.CharacterBaseStats[eStat_Hacking] = 5;
+	CharTemplate.CharacterBaseStats[eStat_DetectionRadius] = 9;
+
+	CharTemplate.strPawnArchetypes.AddItem("GameUnit_AdvMEC_M2.ARC_GameUnit_AdvMEC_M2");
+
+	CharTemplate.DefaultLoadout = 'SquaddieMWShiv';
+	CharTemplate.DefaultSoldierClass = 'MW_Shiv';
 
 	return CharTemplate;
 }

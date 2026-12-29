@@ -228,3 +228,10 @@ DisplayName="Assemble Camo Frame"
 Summary="A Spectre's phase field and chassis, rebuilt into a stealth frame."
 CodeName="Ghost"
 LongDescription="Shen's notes: a Spectre is hard to see because its shell does half the hiding. Put that shell on a frame of ours and the same trick works for us."
+
+[MW_Shiv X2SoldierClassTemplate]
+DisplayName="SHIV"
+ClassSummary="A driving frame: no ladders, needs ramps, cheapest chassis."
+
+[MW_ShivSoldier X2CharacterTemplate]
+strCharacterName="SHIV"
